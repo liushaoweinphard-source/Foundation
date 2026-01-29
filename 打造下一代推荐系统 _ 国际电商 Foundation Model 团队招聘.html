@@ -1,0 +1,4175 @@
+<!DOCTYPE html>
+<!-- saved from url=(0044)https://240196483c27.aime-app.bytedance.net/ -->
+<html lang="zh-CN" data-aime-line="2" data-aime-column="1" data-aime-path-name="output/index.html" data-aime-component-name="html"><head data-aime-line="3" data-aime-column="3" data-aime-path-name="output/index.html" data-aime-component-name="head"><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" data-aime-line="5" data-aime-column="5" data-aime-path-name="output/index.html" data-aime-component-name="meta">
+    <title data-aime-line="6" data-aime-column="5" data-aime-path-name="output/index.html" data-aime-component-name="title">打造下一代推荐系统 | 国际电商 Foundation Model 团队招聘</title>
+    <meta name="description" content="Data - 国际电商 - 推荐 Foundation 团队，打造跨场景共享的推荐基础模型 (Foundation Model)，探索生成式推荐与通用推荐系统，欢迎推荐大模型算法工程师与实习生加入。" data-aime-line="7" data-aime-column="5" data-aime-path-name="output/index.html" data-aime-component-name="meta">
+    <!-- Google Fonts: Noto Sans SC -->
+    <link href="./打造下一代推荐系统 _ 国际电商 Foundation Model 团队招聘_files/css2" rel="stylesheet" data-aime-line="12" data-aime-column="5" data-aime-path-name="output/index.html" data-aime-component-name="link">
+    <!-- Tailwind CSS CDN -->
+    <script src="./打造下一代推荐系统 _ 国际电商 Foundation Model 团队招聘_files/saved_resource" data-aime-line="17" data-aime-column="5" data-aime-path-name="output/index.html" data-aime-component-name="script"></script>
+    <script data-aime-line="18" data-aime-column="5" data-aime-path-name="output/index.html" data-aime-component-name="script">
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Noto Sans SC", "system-ui", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+            },
+            colors: {
+              primary: {
+                50: "#eef2ff",
+                100: "#e0e7ff",
+                500: "#4f46e5",
+                600: "#4338ca",
+                700: "#3730a3",
+              },
+            },
+            boxShadow: {
+              soft: "0 18px 45px rgba(15, 23, 42, 0.18)",
+            },
+            keyframes: {
+              fadeInUp: {
+                "0%": { opacity: "0", transform: "translateY(12px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+            },
+            animation: {
+              fadeInUp: "fadeInUp 0.7s ease-out both",
+            },
+          },
+        },
+      };
+    </script>
+    <style data-aime-line="50" data-aime-column="5" data-aime-path-name="output/index.html" data-aime-component-name="style">
+      :root {
+        color-scheme: light;
+        background-color: #f9fafb;
+      }
+
+      body {
+        font-family: "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #f9fafb;
+        color: #0f172a;
+      }
+
+      /* 浅色整体背景与渐变 */
+      .min-h-screen.bg-gradient-to-b {
+        background-image:
+          radial-gradient(circle at 0% 0%, rgba(129, 140, 248, 0.18), transparent 55%),
+          linear-gradient(to bottom, #ffffff, #f1f5f9);
+      }
+
+      /* 导航栏浅色半透明背景与边框 */
+      header.relative.z-10 {
+        background-color: rgba(255, 255, 255, 0.86);
+        border-bottom-color: rgba(148, 163, 184, 0.7);
+        backdrop-filter: blur(18px);
+      }
+
+      /* 卡片与模块浅色化：统一白色/极浅灰底 */
+      [class*="bg-slate-950"],
+      [class*="bg-slate-900"],
+      [class*="bg-slate-800"] {
+        background-color: #ffffff !important;
+      }
+
+      /* 边框从白色改为低饱和浅灰 */
+      [class*="border-white/"] {
+        border-color: rgba(148, 163, 184, 0.55) !important;
+      }
+
+      /* 正文文本统一为深灰，提高可读性 */
+      [class~="text-slate-50"],
+      [class*="text-slate-100"],
+      [class*="text-slate-200"],
+      [class*="text-slate-300"] {
+        color: #0f172a !important;
+      }
+
+      [class*="text-slate-400"] {
+        color: #4b5563 !important;
+      }
+
+      /* 强调按钮/标签中文本改为深色 */
+      [class*="text-emerald-50"] {
+        color: #064e3b !important;
+      }
+
+      /* OneTrans 模块浅色渐变背景 */
+      #onetrans .rounded-3xl.bg-gradient-to-br {
+        background-image: linear-gradient(to bottom right, #eef2ff, #ffffff);
+      }
+
+      #onetrans h2 {
+        color: #4338ca !important;
+      }
+
+      /* 页脚浅色背景与深灰文案 */
+      footer {
+        background-color: #f9fafb;
+        border-top-color: rgba(148, 163, 184, 0.6);
+        color: #64748b;
+      }
+
+      footer p {
+        color: #64748b;
+      }
+
+      /* 导航 hover 文本不再变成纯白 */
+      .hover\:text-white:hover {
+        color: #111827 !important;
+      }
+
+      /* 卡片阴影更柔和，适配浅色底 */
+      .shadow-soft {
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08) !important;
+      }
+
+      /* 招聘速览标签：提高色块对比度与文字可读性 */
+      .bg-emerald-500\/15 {
+        background-color: #dcfce7 !important;
+        color: #166534 !important;
+      }
+
+      .bg-indigo-500\/15 {
+        background-color: #e0e7ff !important;
+        color: #3730a3 !important;
+      }
+
+      .bg-sky-500\/15 {
+        background-color: #e0f2fe !important;
+        color: #0369a1 !important;
+      }
+
+      .bg-orange-500\/15 {
+        background-color: #ffedd5 !important;
+        color: #c2410c !important;
+      }
+
+      /* 转岗政策按钮：紫色浅底 + 深色文字 */
+      .bg-violet-500\/20 {
+        background-color: #ede9fe !important;
+        color: #4c1d95 !important;
+      }
+    </style>
+  <script type="module">
+
+          !function(e,t){if("object"==typeof exports&&"object"==typeof module)module.exports=t();else if("function"==typeof define&&define.amd)define([],t);else{var r=t();for(var o in r)("object"==typeof exports?exports:e)[o]=r[o]}}(globalThis,()=>(()=>{"use strict";let e,t,r=`*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+/*
+! tailwindcss v3.4.18 | MIT License | https://tailwindcss.com
+*/
+
+/*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  /* 1 */
+  border-width: 0;
+  /* 2 */
+  border-style: solid;
+  /* 2 */
+  border-color: #e5e7eb;
+  /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured \`sans\` font-family by default.
+5. Use the user's configured \`sans\` font-feature-settings by default.
+6. Use the user's configured \`sans\` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5;
+  /* 1 */
+  -webkit-text-size-adjust: 100%;
+  /* 2 */
+  -moz-tab-size: 4;
+  /* 3 */
+  -o-tab-size: 4;
+     tab-size: 4;
+  /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* 4 */
+  font-feature-settings: normal;
+  /* 5 */
+  font-variation-settings: normal;
+  /* 6 */
+  -webkit-tap-highlight-color: transparent;
+  /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from \`html\` so users can set them as a class directly on the \`html\` element.
+*/
+
+body {
+  margin: 0;
+  /* 1 */
+  line-height: inherit;
+  /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0;
+  /* 1 */
+  color: inherit;
+  /* 2 */
+  border-top-width: 1px;
+  /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+          text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured \`mono\` font-family by default.
+2. Use the user's configured \`mono\` font-feature-settings by default.
+3. Use the user's configured \`mono\` font-variation-settings by default.
+4. Correct the odd \`em\` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* 1 */
+  font-feature-settings: normal;
+  /* 2 */
+  font-variation-settings: normal;
+  /* 3 */
+  font-size: 1em;
+  /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent \`sub\` and \`sup\` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0;
+  /* 1 */
+  border-color: inherit;
+  /* 2 */
+  border-collapse: collapse;
+  /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
+  /* 1 */
+  font-feature-settings: inherit;
+  /* 1 */
+  font-variation-settings: inherit;
+  /* 1 */
+  font-size: 100%;
+  /* 1 */
+  font-weight: inherit;
+  /* 1 */
+  line-height: inherit;
+  /* 1 */
+  letter-spacing: inherit;
+  /* 1 */
+  color: inherit;
+  /* 1 */
+  margin: 0;
+  /* 2 */
+  padding: 0;
+  /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button {
+  -webkit-appearance: button;
+  /* 1 */
+  background-color: transparent;
+  /* 2 */
+  background-image: none;
+  /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional \`:invalid\` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield;
+  /* 1 */
+  outline-offset: -2px;
+  /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to \`inherit\` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button;
+  /* 1 */
+  font: inherit;
+  /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements \`display: block\` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add \`vertical-align: middle\` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  /* 1 */
+  vertical-align: middle;
+  /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+
+::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+::-webkit-date-and-time-value {
+  min-height: 1.5em;
+}
+
+::-webkit-datetime-edit,::-webkit-datetime-edit-year-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-meridiem-field {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+}
+
+[multiple],[size]:where(select:not([size="1"])) {
+  background-image: initial;
+  background-position: initial;
+  background-repeat: unset;
+  background-size: initial;
+  padding-right: 0.75rem;
+  -webkit-print-color-adjust: unset;
+          print-color-adjust: unset;
+}
+
+[type='checkbox'],[type='radio'] {
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  padding: 0;
+  -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+  display: inline-block;
+  vertical-align: middle;
+  background-origin: border-box;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  flex-shrink: 0;
+  height: 1rem;
+  width: 1rem;
+  color: #2563eb;
+  background-color: #fff;
+  border-color: #6b7280;
+  border-width: 1px;
+  --tw-shadow: 0 0 #0000;
+}
+
+[type='checkbox'] {
+  border-radius: 0px;
+}
+
+[type='radio'] {
+  border-radius: 100%;
+}
+
+[type='checkbox']:focus,[type='radio']:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  --tw-ring-inset: var(--tw-empty,/*!*/ /*!*/);
+  --tw-ring-offset-width: 2px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: #2563eb;
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+
+[type='checkbox']:checked,[type='radio']:checked {
+  border-color: transparent;
+  background-color: currentColor;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+[type='checkbox']:checked {
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+}
+
+[type='radio']:checked {
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+}
+
+[type='checkbox']:checked:hover,[type='checkbox']:checked:focus,[type='radio']:checked:hover,[type='radio']:checked:focus {
+  border-color: transparent;
+  background-color: currentColor;
+}
+
+[type='checkbox']:indeterminate {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e");
+  border-color: transparent;
+  background-color: currentColor;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+[type='checkbox']:indeterminate:hover,[type='checkbox']:indeterminate:focus {
+  border-color: transparent;
+  background-color: currentColor;
+}
+
+[type='file'] {
+  background: unset;
+  border-color: inherit;
+  border-width: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: unset;
+  line-height: inherit;
+}
+
+[type='file']:focus {
+  outline: 1px solid ButtonText;
+  outline: 1px auto -webkit-focus-ring-color;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.pointer-events-auto {
+  pointer-events: auto;
+}
+
+.visible {
+  visibility: visible;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.collapse {
+  visibility: collapse;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.relative {
+  position: relative;
+}
+
+.-bottom-7 {
+  bottom: -1.75rem;
+}
+
+.-left-1 {
+  left: -0.25rem;
+}
+
+.-left-2 {
+  left: -0.5rem;
+}
+
+.-left-4 {
+  left: -1rem;
+}
+
+.-right-2 {
+  right: -0.5rem;
+}
+
+.-top-1 {
+  top: -0.25rem;
+}
+
+.-top-2 {
+  top: -0.5rem;
+}
+
+.-top-4 {
+  top: -1rem;
+}
+
+.-top-7 {
+  top: -1.75rem;
+}
+
+.bottom-3 {
+  bottom: 0.75rem;
+}
+
+.left-0 {
+  left: 0px;
+}
+
+.left-1 {
+  left: 0.25rem;
+}
+
+.left-1\\/2 {
+  left: 50%;
+}
+
+.left-3 {
+  left: 0.75rem;
+}
+
+.top-0 {
+  top: 0px;
+}
+
+.top-1 {
+  top: 0.25rem;
+}
+
+.top-1\\/2 {
+  top: 50%;
+}
+
+.z-10 {
+  z-index: 10;
+}
+
+.m-1 {
+  margin: 0.25rem;
+}
+
+.m-2 {
+  margin: 0.5rem;
+}
+
+.m-4 {
+  margin: 1rem;
+}
+
+.-mx-4 {
+  margin-left: -1rem;
+  margin-right: -1rem;
+}
+
+.my-2 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.ml-2 {
+  margin-left: 0.5rem;
+}
+
+.ml-3 {
+  margin-left: 0.75rem;
+}
+
+.mt-1 {
+  margin-top: 0.25rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-3 {
+  margin-top: 0.75rem;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.block {
+  display: block;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+.inline {
+  display: inline;
+}
+
+.flex {
+  display: flex;
+}
+
+.inline-flex {
+  display: inline-flex;
+}
+
+.table {
+  display: table;
+}
+
+.contents {
+  display: contents;
+}
+
+.hidden {
+  display: none;
+}
+
+.h-4 {
+  height: 1rem;
+}
+
+.h-6 {
+  height: 1.5rem;
+}
+
+.h-screen {
+  height: 100vh;
+}
+
+.max-h-full {
+  max-height: 100%;
+}
+
+.w-11 {
+  width: 2.75rem;
+}
+
+.w-4 {
+  width: 1rem;
+}
+
+.w-6 {
+  width: 1.5rem;
+}
+
+.w-60 {
+  width: 15rem;
+}
+
+.w-80 {
+  width: 20rem;
+}
+
+.w-96 {
+  width: 24rem;
+}
+
+.w-\\[560px\\] {
+  width: 560px;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.w-screen {
+  width: 100vw;
+}
+
+.max-w-2xl {
+  max-width: 42rem;
+}
+
+.max-w-full {
+  max-width: 100%;
+}
+
+.max-w-md {
+  max-width: 28rem;
+}
+
+.max-w-xl {
+  max-width: 36rem;
+}
+
+.flex-shrink {
+  flex-shrink: 1;
+}
+
+.flex-grow {
+  flex-grow: 1;
+}
+
+.grow {
+  flex-grow: 1;
+}
+
+.border-collapse {
+  border-collapse: collapse;
+}
+
+.-translate-x-1 {
+  --tw-translate-x: -0.25rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.-translate-x-1\\/2 {
+  --tw-translate-x: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.-translate-x-full {
+  --tw-translate-x: -100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.-translate-y-1 {
+  --tw-translate-y: -0.25rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.-translate-y-1\\/2 {
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.translate-x-full {
+  --tw-translate-x: 100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.cursor-auto {
+  cursor: auto;
+}
+
+.cursor-default {
+  cursor: default;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.resize {
+  resize: both;
+}
+
+.list-disc {
+  list-style-type: disc;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-1 {
+  gap: 0.25rem;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-4 {
+  gap: 1rem;
+}
+
+.self-stretch {
+  align-self: stretch;
+}
+
+.overflow-auto {
+  overflow: auto;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-scroll {
+  overflow: scroll;
+}
+
+.text-ellipsis {
+  text-overflow: ellipsis;
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
+}
+
+.break-words {
+  overflow-wrap: break-word;
+}
+
+.break-all {
+  word-break: break-all;
+}
+
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.rounded-full {
+  border-radius: 9999px;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.rounded-md {
+  border-radius: 0.375rem;
+}
+
+.rounded-sm {
+  border-radius: 0.125rem;
+}
+
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+
+.border {
+  border-width: 1px;
+}
+
+.border-2 {
+  border-width: 2px;
+}
+
+.border-solid {
+  border-style: solid;
+}
+
+.border-blue-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(59 130 246 / var(--tw-border-opacity, 1));
+}
+
+.border-gray-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(229 231 235 / var(--tw-border-opacity, 1));
+}
+
+.border-gray-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(209 213 219 / var(--tw-border-opacity, 1));
+}
+
+.border-gray-600 {
+  --tw-border-opacity: 1;
+  border-color: rgb(75 85 99 / var(--tw-border-opacity, 1));
+}
+
+.border-green-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(34 197 94 / var(--tw-border-opacity, 1));
+}
+
+.border-purple-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(168 85 247 / var(--tw-border-opacity, 1));
+}
+
+.border-red-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(239 68 68 / var(--tw-border-opacity, 1));
+}
+
+.border-sky-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(14 165 233 / var(--tw-border-opacity, 1));
+}
+
+.border-slate-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+}
+
+.border-slate-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(203 213 225 / var(--tw-border-opacity, 1));
+}
+
+.bg-black {
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
+}
+
+.bg-black\\/60 {
+  background-color: rgb(0 0 0 / 0.6);
+}
+
+.bg-black\\/70 {
+  background-color: rgb(0 0 0 / 0.7);
+}
+
+.bg-blue-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(59 130 246 / var(--tw-bg-opacity, 1));
+}
+
+.bg-blue-500\\/30 {
+  background-color: rgb(59 130 246 / 0.3);
+}
+
+.bg-blue-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(37 99 235 / var(--tw-bg-opacity, 1));
+}
+
+.bg-gray-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
+}
+
+.bg-gray-200 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1));
+}
+
+.bg-gray-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1));
+}
+
+.bg-gray-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(55 65 81 / var(--tw-bg-opacity, 1));
+}
+
+.bg-green-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(220 252 231 / var(--tw-bg-opacity, 1));
+}
+
+.bg-green-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 253 244 / var(--tw-bg-opacity, 1));
+}
+
+.bg-green-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(34 197 94 / var(--tw-bg-opacity, 1));
+}
+
+.bg-green-500\\/30 {
+  background-color: rgb(34 197 94 / 0.3);
+}
+
+.bg-orange-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(249 115 22 / var(--tw-bg-opacity, 1));
+}
+
+.bg-orange-500\\/30 {
+  background-color: rgb(249 115 22 / 0.3);
+}
+
+.bg-purple-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(168 85 247 / var(--tw-bg-opacity, 1));
+}
+
+.bg-red-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1));
+}
+
+.bg-red-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(239 68 68 / var(--tw-bg-opacity, 1));
+}
+
+.bg-slate-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1));
+}
+
+.bg-slate-300 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(203 213 225 / var(--tw-bg-opacity, 1));
+}
+
+.bg-slate-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1));
+}
+
+.bg-slate-900 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(15 23 42 / var(--tw-bg-opacity, 1));
+}
+
+.bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+
+.bg-yellow-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 249 195 / var(--tw-bg-opacity, 1));
+}
+
+.p-0 {
+  padding: 0px;
+}
+
+.p-1 {
+  padding: 0.25rem;
+}
+
+.p-2 {
+  padding: 0.5rem;
+}
+
+.p-3 {
+  padding: 0.75rem;
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.p-6 {
+  padding: 1.5rem;
+}
+
+.p-8 {
+  padding: 2rem;
+}
+
+.px-0 {
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+.px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.py-0 {
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.py-0\\.5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+
+.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.pb-0 {
+  padding-bottom: 0px;
+}
+
+.pb-0\\.5 {
+  padding-bottom: 0.125rem;
+}
+
+.pb-1 {
+  padding-bottom: 0.25rem;
+}
+
+.pl-2 {
+  padding-left: 0.5rem;
+}
+
+.pl-4 {
+  padding-left: 1rem;
+}
+
+.pr-2 {
+  padding-right: 0.5rem;
+}
+
+.pt-2 {
+  padding-top: 0.5rem;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.text-base {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.lowercase {
+  text-transform: lowercase;
+}
+
+.text-black {
+  --tw-text-opacity: 1;
+  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
+}
+
+.text-blue-500 {
+  --tw-text-opacity: 1;
+  color: rgb(59 130 246 / var(--tw-text-opacity, 1));
+}
+
+.text-blue-600 {
+  --tw-text-opacity: 1;
+  color: rgb(37 99 235 / var(--tw-text-opacity, 1));
+}
+
+.text-gray-300 {
+  --tw-text-opacity: 1;
+  color: rgb(209 213 219 / var(--tw-text-opacity, 1));
+}
+
+.text-gray-400 {
+  --tw-text-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+}
+
+.text-gray-500 {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+
+.text-gray-600 {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1));
+}
+
+.text-gray-700 {
+  --tw-text-opacity: 1;
+  color: rgb(55 65 81 / var(--tw-text-opacity, 1));
+}
+
+.text-gray-900 {
+  --tw-text-opacity: 1;
+  color: rgb(17 24 39 / var(--tw-text-opacity, 1));
+}
+
+.text-green-500 {
+  --tw-text-opacity: 1;
+  color: rgb(34 197 94 / var(--tw-text-opacity, 1));
+}
+
+.text-green-600 {
+  --tw-text-opacity: 1;
+  color: rgb(22 163 74 / var(--tw-text-opacity, 1));
+}
+
+.text-green-700 {
+  --tw-text-opacity: 1;
+  color: rgb(21 128 61 / var(--tw-text-opacity, 1));
+}
+
+.text-green-800 {
+  --tw-text-opacity: 1;
+  color: rgb(22 101 52 / var(--tw-text-opacity, 1));
+}
+
+.text-indigo-600 {
+  --tw-text-opacity: 1;
+  color: rgb(79 70 229 / var(--tw-text-opacity, 1));
+}
+
+.text-orange-500 {
+  --tw-text-opacity: 1;
+  color: rgb(249 115 22 / var(--tw-text-opacity, 1));
+}
+
+.text-purple-500 {
+  --tw-text-opacity: 1;
+  color: rgb(168 85 247 / var(--tw-text-opacity, 1));
+}
+
+.text-red-500 {
+  --tw-text-opacity: 1;
+  color: rgb(239 68 68 / var(--tw-text-opacity, 1));
+}
+
+.text-red-600 {
+  --tw-text-opacity: 1;
+  color: rgb(220 38 38 / var(--tw-text-opacity, 1));
+}
+
+.text-red-800 {
+  --tw-text-opacity: 1;
+  color: rgb(153 27 27 / var(--tw-text-opacity, 1));
+}
+
+.text-sky-500 {
+  --tw-text-opacity: 1;
+  color: rgb(14 165 233 / var(--tw-text-opacity, 1));
+}
+
+.text-sky-700 {
+  --tw-text-opacity: 1;
+  color: rgb(3 105 161 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-400 {
+  --tw-text-opacity: 1;
+  color: rgb(148 163 184 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-500 {
+  --tw-text-opacity: 1;
+  color: rgb(100 116 139 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-700 {
+  --tw-text-opacity: 1;
+  color: rgb(51 65 85 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-800 {
+  --tw-text-opacity: 1;
+  color: rgb(30 41 59 / var(--tw-text-opacity, 1));
+}
+
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.underline {
+  text-decoration-line: underline;
+}
+
+.opacity-0 {
+  opacity: 0;
+}
+
+.opacity-100 {
+  opacity: 1;
+}
+
+.shadow {
+  --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-lg {
+  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-sm {
+  --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-xl {
+  --tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.outline-none {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.outline {
+  outline-style: solid;
+}
+
+.ring-4 {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
+.ring-blue-300 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(147 197 253 / var(--tw-ring-opacity, 1));
+}
+
+.ring-blue-800 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(30 64 175 / var(--tw-ring-opacity, 1));
+}
+
+.filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.duration-300 {
+  transition-duration: 300ms;
+}
+
+.hover\\:border-slate-400:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(148 163 184 / var(--tw-border-opacity, 1));
+}
+
+.hover\\:bg-blue-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(29 78 216 / var(--tw-bg-opacity, 1));
+}
+
+.hover\\:bg-gray-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
+}
+
+.hover\\:bg-gray-200:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1));
+}
+
+.hover\\:bg-green-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(21 128 61 / var(--tw-bg-opacity, 1));
+}
+
+.hover\\:bg-purple-600:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(147 51 234 / var(--tw-bg-opacity, 1));
+}
+
+.hover\\:bg-red-200:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 202 202 / var(--tw-bg-opacity, 1));
+}
+
+.hover\\:bg-sky-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(224 242 254 / var(--tw-bg-opacity, 1));
+}
+
+.hover\\:bg-slate-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1));
+}
+
+.hover\\:bg-slate-300:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(203 213 225 / var(--tw-bg-opacity, 1));
+}
+
+.hover\\:bg-slate-50:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1));
+}
+
+.hover\\:bg-white\\/30:hover {
+  background-color: rgb(255 255 255 / 0.3);
+}
+
+.hover\\:text-gray-100:hover {
+  --tw-text-opacity: 1;
+  color: rgb(243 244 246 / var(--tw-text-opacity, 1));
+}
+
+.hover\\:text-sky-900:hover {
+  --tw-text-opacity: 1;
+  color: rgb(12 74 110 / var(--tw-text-opacity, 1));
+}
+
+.hover\\:text-slate-600:hover {
+  --tw-text-opacity: 1;
+  color: rgb(71 85 105 / var(--tw-text-opacity, 1));
+}
+
+.hover\\:text-slate-800:hover {
+  --tw-text-opacity: 1;
+  color: rgb(30 41 59 / var(--tw-text-opacity, 1));
+}
+
+.hover\\:underline:hover {
+  text-decoration-line: underline;
+}
+
+.focus\\:border-indigo-500:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(99 102 241 / var(--tw-border-opacity, 1));
+}
+
+.focus\\:ring-indigo-200:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(199 210 254 / var(--tw-ring-opacity, 1));
+}
+
+.focus\\:ring-indigo-500:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(99 102 241 / var(--tw-ring-opacity, 1));
+}
+
+.active\\:bg-red-100:active {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 226 226 / var(--tw-bg-opacity, 1));
+}
+
+.active\\:bg-slate-200:active {
+  --tw-bg-opacity: 1;
+  background-color: rgb(226 232 240 / var(--tw-bg-opacity, 1));
+}
+
+.group\\/tooltip:hover .group-hover\\/tooltip\\:visible {
+  visibility: visible;
+}
+
+.group\\/tooltip:hover .group-hover\\/tooltip\\:opacity-100 {
+  opacity: 1;
+}
+
+@media (min-width: 640px) {
+  .sm\\:text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}`,o=1,n=!1,i=!1,a=null,l=null,s=0,d=0,c=null,u=null;function p(e){n=!1,i=!0;try{var t=e;let r=t;for(a=null[0]||null;null!==a&&!(a.expirationTime>r&&l());){let e=a.fn;null!==e?(a.fn=null,e(a.expirationTime<=r),r=performance.now(),a===null[0]&&null.shift()):null.shift(),a=null[0]||null}return null!==a}finally{a=null,i=!1}}let g={context:void 0,registry:void 0,effects:void 0,done:!1,getContextId(){return f(this.context.count)},getNextContextId(){return f(this.context.count++)}};function f(e){let t=String(e),r=t.length-1;return g.context.id+(r?String.fromCharCode(96+r):"")+t}function w(e){g.context=e}Symbol("solid-proxy"),Symbol("solid-track"),Symbol("solid-dev-component");let b={equals:(e,t)=>e===t},h=P,m={owned:null,cleanups:null,context:null,owner:null};var y=null;let v=null,x=null,k=null,E=null,S=0;function C(e,t){let r={value:e,observers:null,observerSlots:null,comparator:(t=t?Object.assign({},b,t):b).equals||void 0};return[T.bind(r),e=>("function"==typeof e&&(e=e(v&&v.running&&v.sources.has(r)?r.tValue:r.value)),N(r,e))]}function z(e,t,r){let o=I(e,t,!1,1);O(o)}function A(t,r,o){h=U;let n=I(t,r,!1,1),i=e&&function(e){let t;return y&&y.context&&void 0!==(t=y.context[e.id])?t:e.defaultValue}(e);i&&(n.suspense=i),o&&o.render||(n.user=!0),E?E.push(n):O(n)}function _(e,t,r){r=r?Object.assign({},b,r):b;let o=I(e,t,!0,0);return o.observers=null,o.observerSlots=null,o.comparator=r.equals||void 0,O(o),T.bind(o)}function $(e){if(null===x)return e();let t=x;x=null;try{!1;return e()}finally{x=t}}function M(e){return null===y||(null===y.cleanups?y.cleanups=[e]:y.cleanups.push(e)),e}let[,L]=C(!1);function T(){let e=v&&v.running;if(this.sources&&(e?this.tState:this.state))if((e?this.tState:this.state)===1)O(this);else{let e=k;k=null,B(()=>V(this),!1),k=e}if(x){let e=this.observers?this.observers.length:0;x.sources?(x.sources.push(this),x.sourceSlots.push(e)):(x.sources=[this],x.sourceSlots=[e]),this.observers?(this.observers.push(x),this.observerSlots.push(x.sources.length-1)):(this.observers=[x],this.observerSlots=[x.sources.length-1])}return e&&v.sources.has(this)?this.tValue:this.value}function N(e,t,r){let o=v&&v.running&&v.sources.has(e)?e.tValue:e.value;if(!e.comparator||!e.comparator(o,t)){if(v){let o=v.running;(o||!r&&v.sources.has(e))&&(v.sources.add(e),e.tValue=t),o||(e.value=t)}else e.value=t;e.observers&&e.observers.length&&B(()=>{for(let t=0;t<e.observers.length;t+=1){let r=e.observers[t],o=v&&v.running;o&&v.disposed.has(r)||((o?r.tState:r.state)||(r.pure?k.push(r):E.push(r),r.observers&&function e(t){let r=v&&v.running;for(let o=0;o<t.observers.length;o+=1){let n=t.observers[o];(r?n.tState:n.state)||(r?n.tState=2:n.state=2,n.pure?k.push(n):E.push(n),n.observers&&e(n))}}(r)),o?r.tState=1:r.state=1)}if(k.length>1e6)throw k=[],Error()},!1)}return t}function O(e){if(!e.fn)return;D(e);let t=S;R(e,v&&v.running&&v.sources.has(e)?e.tValue:e.value,t),v&&!v.running&&v.sources.has(e)&&queueMicrotask(()=>{B(()=>{v&&(v.running=!0),x=y=e,R(e,e.tValue,t),x=y=null},!1)})}function R(e,t,r){let o,n=y,i=x;x=y=e;try{o=e.fn(t)}catch(t){return e.pure&&(v&&v.running?(e.tState=1,e.tOwned&&e.tOwned.forEach(D),e.tOwned=void 0):(e.state=1,e.owned&&e.owned.forEach(D),e.owned=null)),e.updatedAt=r+1,H(t)}finally{x=i,y=n}(!e.updatedAt||e.updatedAt<=r)&&(null!=e.updatedAt&&"observers"in e?N(e,o,!0):v&&v.running&&e.pure?(v.sources.add(e),e.tValue=o):e.value=o,e.updatedAt=r)}function I(e,t,r,o=1,n){let i={fn:e,state:o,updatedAt:null,owned:null,sources:null,sourceSlots:null,cleanups:null,value:t,owner:y,context:y?y.context:null,pure:r};v&&v.running&&(i.state=0,i.tState=o),null===y||y!==m&&(v&&v.running&&y.pure?y.tOwned?y.tOwned.push(i):y.tOwned=[i]:y.owned?y.owned.push(i):y.owned=[i]),!1;return i}function j(e){let t=v&&v.running;if((t?e.tState:e.state)===0)return;if((t?e.tState:e.state)===2)return V(e);if(e.suspense&&$(e.suspense.inFallback))return e.suspense.effects.push(e);let r=[e];for(;(e=e.owner)&&(!e.updatedAt||e.updatedAt<S);){if(t&&v.disposed.has(e))return;(t?e.tState:e.state)&&r.push(e)}for(let o=r.length-1;o>=0;o--){if(e=r[o],t){let t=e,n=r[o+1];for(;(t=t.owner)&&t!==n;)if(v.disposed.has(t))return}if((t?e.tState:e.state)===1)O(e);else if((t?e.tState:e.state)===2){let t=k;k=null,B(()=>V(e,r[0]),!1),k=t}}}function B(e,t){if(k)return e();let r=!1;t||(k=[]),E?r=!0:E=[],S++;try{let t=e();return function(e){let t;if(k&&(P(k),k=null),e)return;if(v)if(v.promises.size||v.queue.size){if(v.running){v.running=!1,v.effects.push.apply(v.effects,E),E=null,L(!0);return}}else{let e=v.sources,r=v.disposed;for(let e of(E.push.apply(E,v.effects),t=v.resolve,E))"tState"in e&&(e.state=e.tState),delete e.tState;v=null,B(()=>{for(let e of r)D(e);for(let t of e){if(t.value=t.tValue,t.owned)for(let e=0,r=t.owned.length;e<r;e++)D(t.owned[e]);t.tOwned&&(t.owned=t.tOwned),delete t.tValue,delete t.tOwned,t.tState=0}L(!1)},!1)}let r=E;E=null,r.length&&B(()=>h(r),!1),t&&t()}(r),t}catch(e){r||(E=null),k=null,H(e)}}function P(e){for(let t=0;t<e.length;t++)j(e[t])}function U(e){let t,r=0;for(t=0;t<e.length;t++){let o=e[t];o.user?e[r++]=o:j(o)}if(g.context){if(g.count){g.effects||(g.effects=[]),g.effects.push(...e.slice(0,r));return}w()}for(g.effects&&(g.done||!g.count)&&(e=[...g.effects,...e],r+=g.effects.length,delete g.effects),t=0;t<r;t++)j(e[t])}function V(e,t){let r=v&&v.running;r?e.tState=0:e.state=0;for(let o=0;o<e.sources.length;o+=1){let n=e.sources[o];if(n.sources){let e=r?n.tState:n.state;1===e?n!==t&&(!n.updatedAt||n.updatedAt<S)&&j(n):2===e&&V(n,t)}}}function D(e){let t;if(e.sources)for(;e.sources.length;){let t=e.sources.pop(),r=e.sourceSlots.pop(),o=t.observers;if(o&&o.length){let e=o.pop(),n=t.observerSlots.pop();r<o.length&&(e.sourceSlots[n]=r,o[r]=e,t.observerSlots[r]=n)}}if(e.tOwned){for(t=e.tOwned.length-1;t>=0;t--)D(e.tOwned[t]);delete e.tOwned}if(v&&v.running&&e.pure)!function e(t,r){if(r||(t.tState=0,v.disposed.add(t)),t.owned)for(let r=0;r<t.owned.length;r++)e(t.owned[r])}(e,!0);else if(e.owned){for(t=e.owned.length-1;t>=0;t--)D(e.owned[t]);e.owned=null}if(e.cleanups){for(t=e.cleanups.length-1;t>=0;t--)e.cleanups[t]();e.cleanups=null}v&&v.running?e.tState=0:e.state=0}function F(e,t,r){try{for(let r of t)r(e)}catch(e){H(e,r&&r.owner||null)}}function H(e,t=y){var r;let o=null,n=(r=e)instanceof Error?r:Error("string"==typeof r?r:"Unknown error",{cause:r});if(!o)throw n;E?E.push({fn(){F(n,o,t)},state:1}):F(n,o,t)}Symbol("fallback");function X(e,t){0;return $(()=>e(t||{}))}let Y=e=>`Stale read from <${e}>.`;function q(e){let t=e.keyed,r=_(()=>e.when,void 0,void 0),o=t?r:_(r,void 0,{equals:(e,t)=>!e==!t});return _(()=>{let n=o();if(n){let i=e.children;return"function"==typeof i&&i.length>0?$(()=>i(t?n:()=>{if(!$(o))throw Y("Show");return r()})):i}return e.fallback},void 0,void 0)}let W=new Set(["className","value","readOnly","noValidate","formNoValidate","isMap","noModule","playsInline","adAuctionHeaders","allowFullscreen","browsingTopics","defaultChecked","defaultMuted","defaultSelected","disablePictureInPicture","disableRemotePlayback","preservesPitch","shadowRootClonable","shadowRootCustomElementRegistry","shadowRootDelegatesFocus","shadowRootSerializable","sharedStorageWritable","allowfullscreen","async","alpha","autofocus","autoplay","checked","controls","default","disabled","formnovalidate","hidden","indeterminate","inert","ismap","loop","multiple","muted","nomodule","novalidate","open","playsinline","readonly","required","reversed","seamless","selected","adauctionheaders","browsingtopics","credentialless","defaultchecked","defaultmuted","defaultselected","defer","disablepictureinpicture","disableremoteplayback","preservespitch","shadowrootclonable","shadowrootcustomelementregistry","shadowrootdelegatesfocus","shadowrootserializable","sharedstoragewritable"]),G=new Set(["innerHTML","textContent","innerText","children"]),J=Object.assign(Object.create(null),{className:"class",htmlFor:"for"}),K=Object.assign(Object.create(null),{class:"className",novalidate:{$:"noValidate",FORM:1},formnovalidate:{$:"formNoValidate",BUTTON:1,INPUT:1},ismap:{$:"isMap",IMG:1},nomodule:{$:"noModule",SCRIPT:1},playsinline:{$:"playsInline",VIDEO:1},readonly:{$:"readOnly",INPUT:1,TEXTAREA:1},adauctionheaders:{$:"adAuctionHeaders",IFRAME:1},allowfullscreen:{$:"allowFullscreen",IFRAME:1},browsingtopics:{$:"browsingTopics",IMG:1},defaultchecked:{$:"defaultChecked",INPUT:1},defaultmuted:{$:"defaultMuted",AUDIO:1,VIDEO:1},defaultselected:{$:"defaultSelected",OPTION:1},disablepictureinpicture:{$:"disablePictureInPicture",VIDEO:1},disableremoteplayback:{$:"disableRemotePlayback",AUDIO:1,VIDEO:1},preservespitch:{$:"preservesPitch",AUDIO:1,VIDEO:1},shadowrootclonable:{$:"shadowRootClonable",TEMPLATE:1},shadowrootdelegatesfocus:{$:"shadowRootDelegatesFocus",TEMPLATE:1},shadowrootserializable:{$:"shadowRootSerializable",TEMPLATE:1},sharedstoragewritable:{$:"sharedStorageWritable",IFRAME:1,IMG:1}}),Q=new Set(["beforeinput","click","dblclick","contextmenu","focusin","focusout","input","keydown","keyup","mousedown","mousemove","mouseout","mouseover","mouseup","pointerdown","pointermove","pointerout","pointerover","pointerup","touchend","touchmove","touchstart"]),Z={xlink:"http://www.w3.org/1999/xlink",xml:"http://www.w3.org/XML/1998/namespace"},ee=e=>_(()=>e()),et="_$DX_DELEGATE";function er(e,t,r,o){let n,i=()=>{let t=o?document.createElementNS("http://www.w3.org/1998/Math/MathML","template"):document.createElement("template");return t.innerHTML=e,r?t.content.firstChild.firstChild:o?t.firstChild:t.content.firstChild},a=t?()=>$(()=>document.importNode(n||(n=i()),!0)):()=>(n||(n=i())).cloneNode(!0);return a.cloneNode=a,a}function eo(e,t=window.document){let r=t[et]||(t[et]=new Set);for(let o=0,n=e.length;o<n;o++){let n=e[o];r.has(n)||(r.add(n),t.addEventListener(n,ep))}}function en(e,t,r){ed(e)||(null==r?e.removeAttribute(t):e.setAttribute(t,r))}function ei(e,t,r){let o,n;if(!t)return r?en(e,"style"):t;let i=e.style;if("string"==typeof t)return i.cssText=t;for(n in"string"==typeof r&&(i.cssText=r=void 0),r||(r={}),t||(t={}),r)null==t[n]&&i.removeProperty(n),delete r[n];for(n in t)(o=t[n])!==r[n]&&(i.setProperty(n,o),r[n]=o);return r}function ea(e,t,r){null!=r?e.style.setProperty(t,r):e.style.removeProperty(t)}function el(e,t={},r,o){let n={};return o||z(()=>n.children=eg(e,t.children,n.children)),z(()=>{var r,o,n;return"function"==typeof t.ref&&(r=t.ref,o=e,$(()=>r(o,void 0)))}),z(()=>(function(e,t,r,o,n={},i=!1){for(let o in t||(t={}),n)if(!(o in t)){if("children"===o)continue;n[o]=eu(e,o,null,n[o],r,i,t)}for(let a in t){if("children"===a){o||eg(e,t.children);continue}let l=t[a];n[a]=eu(e,a,l,n[a],r,i,t)}})(e,t,r,!0,n,!0)),n}function es(e,t,r,o){if(void 0===r||o||(o=[]),"function"!=typeof t)return eg(e,t,o,r);z(o=>eg(e,t(),o,r),o)}function ed(e){return!!g.context&&!g.done&&(!e||e.isConnected)}function ec(e,t,r){let o=t.trim().split(/\s+/);for(let t=0,n=o.length;t<n;t++)e.classList.toggle(o[t],r)}function eu(e,t,r,o,n,i,a){let l,s,d,c,u;if("style"===t)return ei(e,r,o);if("classList"===t)return function(e,t,r={}){let o,n,i=Object.keys(t||{}),a=Object.keys(r);for(o=0,n=a.length;o<n;o++){let n=a[o];n&&"undefined"!==n&&!t[n]&&(ec(e,n,!1),delete r[n])}for(o=0,n=i.length;o<n;o++){let n=i[o],a=!!t[n];n&&"undefined"!==n&&r[n]!==a&&a&&(ec(e,n,!0),r[n]=a)}return r}(e,r,o);if(r===o)return o;if("ref"===t)i||r(e);else if("on:"===t.slice(0,3)){let n=t.slice(3);o&&e.removeEventListener(n,o,"function"!=typeof o&&o),r&&e.addEventListener(n,r,"function"!=typeof r&&r)}else if("oncapture:"===t.slice(0,10)){let n=t.slice(10);o&&e.removeEventListener(n,o,!0),r&&e.addEventListener(n,r,!0)}else if("on"===t.slice(0,2)){let n=t.slice(2).toLowerCase(),i=Q.has(n);if(!i&&o){let t=Array.isArray(o)?o[0]:o;e.removeEventListener(n,t)}if(i||r){var p,g;if(i)Array.isArray(r)?(e[`$${n}`]=r[0],e[`$${n}Data`]=r[1]):e[`$${n}`]=r;else if(Array.isArray(r)){let t=r[0];e.addEventListener(n,r[0]=o=>t.call(e,r[1],o))}else e.addEventListener(n,r,"function"!=typeof r&&r);i&&eo([n])}}else if("attr:"===t.slice(0,5))en(e,t.slice(5),r);else if("bool:"===t.slice(0,5))p=t.slice(5),ed(e)||(r?e.setAttribute(p,""):e.removeAttribute(p));else if((u="prop:"===t.slice(0,5))||(d=G.has(t))||!n&&((c=function(e,t){let r=K[e];return"object"==typeof r?r[t]?r.$:void 0:r}(t,e.tagName))||(s=W.has(t)))||(l=e.nodeName.includes("-")||"is"in a)){if(u)t=t.slice(5),s=!0;else if(ed(e))return r;"class"===t||"className"===t?ed(e)||(null==r?e.removeAttribute("class"):e.className=r):!l||s||d?e[c||t]=r:e[t.toLowerCase().replace(/-([a-z])/g,(e,t)=>t.toUpperCase())]=r}else{let o=n&&t.indexOf(":")>-1&&Z[t.split(":")[0]];o?(g=t,ed(e)||(null==r?e.removeAttributeNS(o,g):e.setAttributeNS(o,g,r))):en(e,J[t]||t,r)}return r}function ep(e){if(g.registry&&g.events&&g.events.find(([t,r])=>r===e))return;let t=e.target,r=`$${e.type}`,o=e.target,n=e.currentTarget,i=t=>Object.defineProperty(e,"target",{configurable:!0,value:t}),a=()=>{let o=t[r];if(o&&!t.disabled){let n=t[`${r}Data`];if(void 0!==n?o.call(t,n,e):o.call(t,e),e.cancelBubble)return}return t.host&&"string"!=typeof t.host&&!t.host._$host&&t.contains(e.target)&&i(t.host),!0},l=()=>{for(;a()&&(t=t._$host||t.parentNode||t.host););};if(Object.defineProperty(e,"currentTarget",{configurable:!0,get:()=>t||document}),g.registry&&!g.done&&(g.done=_$HY.done=!0),e.composedPath){let r=e.composedPath();i(r[0]);for(let e=0;e<r.length-2&&(t=r[e],a());e++){if(t._$host){t=t._$host,l();break}if(t.parentNode===n)break}}else l();i(o)}function eg(e,t,r,o,n){let i=ed(e);if(i){r||(r=[...e.childNodes]);let t=[];for(let e=0;e<r.length;e++){let o=r[e];8===o.nodeType&&"!$"===o.data.slice(0,2)?o.remove():t.push(o)}r=t}for(;"function"==typeof r;)r=r();if(t===r)return r;let a=typeof t,l=void 0!==o;if(e=l&&r[0]&&r[0].parentNode||e,"string"===a||"number"===a){if(i||"number"===a&&(t=t.toString())===r)return r;if(l){let n=r[0];n&&3===n.nodeType?n.data!==t&&(n.data=t):n=document.createTextNode(t),r=ew(e,r,o,n)}else r=""!==r&&"string"==typeof r?e.firstChild.data=t:e.textContent=t}else if(null==t||"boolean"===a){if(i)return r;r=ew(e,r,o)}else if("function"===a)return z(()=>{let n=t();for(;"function"==typeof n;)n=n();r=eg(e,n,r,o)}),()=>r;else if(Array.isArray(t)){let a=[],s=r&&Array.isArray(r);if(function e(t,r,o,n){let i=!1;for(let a=0,l=r.length;a<l;a++){let l=r[a],s=o&&o[t.length],d;if(null==l||!0===l||!1===l);else if("object"==(d=typeof l)&&l.nodeType)t.push(l);else if(Array.isArray(l))i=e(t,l,s)||i;else if("function"===d)if(n){for(;"function"==typeof l;)l=l();i=e(t,Array.isArray(l)?l:[l],Array.isArray(s)?s:[s])||i}else t.push(l),i=!0;else{let e=String(l);s&&3===s.nodeType&&s.data===e?t.push(s):t.push(document.createTextNode(e))}}return i}(a,t,r,n))return z(()=>r=eg(e,a,r,o,!0)),()=>r;if(i){if(!a.length)return r;if(void 0===o)return r=[...e.childNodes];let t=a[0];if(t.parentNode!==e)return r;let n=[t];for(;(t=t.nextSibling)!==o;)n.push(t);return r=n}if(0===a.length){if(r=ew(e,r,o),l)return r}else s?0===r.length?ef(e,a,o):function(e,t,r){let o=r.length,n=t.length,i=o,a=0,l=0,s=t[n-1].nextSibling,d=null;for(;a<n||l<i;){if(t[a]===r[l]){a++,l++;continue}for(;t[n-1]===r[i-1];)n--,i--;if(n===a){let t=i<o?l?r[l-1].nextSibling:r[i-l]:s;for(;l<i;)e.insertBefore(r[l++],t)}else if(i===l)for(;a<n;)d&&d.has(t[a])||t[a].remove(),a++;else if(t[a]===r[i-1]&&r[l]===t[n-1]){let o=t[--n].nextSibling;e.insertBefore(r[l++],t[a++].nextSibling),e.insertBefore(r[--i],o),t[n]=r[i]}else{if(!d){d=new Map;let e=l;for(;e<i;)d.set(r[e],e++)}let o=d.get(t[a]);if(null!=o)if(l<o&&o<i){let s=a,c=1,u;for(;++s<n&&s<i&&null!=(u=d.get(t[s]))&&u===o+c;)c++;if(c>o-l){let n=t[a];for(;l<o;)e.insertBefore(r[l++],n)}else e.replaceChild(r[l++],t[a++])}else a++;else t[a++].remove()}}}(e,r,a):(r&&ew(e),ef(e,a));r=a}else if(t.nodeType){if(i&&t.parentNode)return r=l?[t]:t;if(Array.isArray(r)){if(l)return r=ew(e,r,o,t);ew(e,r,null,t)}else null!=r&&""!==r&&e.firstChild?e.replaceChild(t,e.firstChild):e.appendChild(t);r=t}return r}function ef(e,t,r=null){for(let o=0,n=t.length;o<n;o++)e.insertBefore(t[o],r)}function ew(e,t,r,o){if(void 0===r)return e.textContent="";let n=o||document.createTextNode("");if(t.length){let o=!1;for(let i=t.length-1;i>=0;i--){let a=t[i];if(n!==a){let t=a.parentNode===e;o||i?t&&a.remove():t?e.replaceChild(n,a):e.insertBefore(n,r)}else o=!0}}else e.insertBefore(n,r);return[n]}function eb(e){console.error(Error(`${e.name} is not supported in the browser, returning undefined`))}function eh(e,t){eb(eh)}function em(e,t){eb(em)}function ey(e,t){eb(ey)}Symbol();let ev={getElementInfo:function e(t){let r=t.getAttribute("data-aime-path-name");if(r){let e=t.getBoundingClientRect(),o=t.getAttribute("data-aime-component-name")??"";return{thisElement:{box:e,label:o,link:{filePath:r,line:Number(t.getAttribute("data-aime-line")),column:Number(t.getAttribute("data-aime-column"))}},htmlElement:t,componentBox:e}}return t.parentElement?e(t.parentElement):null}};function ex(e,t){return{label:function(e){if(!e)return"Not found";for(;e;){let t="";if(e.type&&"function"==typeof e.type)e.type.name&&(t=e.type.name),e.type.displayName&&(t=e.type.displayName);else if(e.type&&"string"==typeof e.type){e=e.return;continue}else e.elementType&&"function"==typeof e.elementType&&(e.elementType.name&&(t=e.elementType.name),e.elementType.displayName&&(t=e.elementType.displayName));if(t&&e._debugSource)return t;e=e.return}return"Anonymous"}(e),link:t?{filePath:t.fileName,line:t.lineNumber,column:t.columnNumber||0}:null}}function ek(e){return!!e._debugOwner?.elementType?.styledComponentId}function eE(e){let t=e;for(;t;){if(t._debugSource)return{fiber:t,source:t._debugSource};t=t._debugOwner||null}return null}function eS(e){return e.stateNode&&e.stateNode.getBoundingClientRect?e.stateNode.getBoundingClientRect():null}function eC(e,t){let r=Math.min(e.x,t.x),o=Math.min(e.y,t.y);return{x:r,y:o,width:Math.max(e.x+e.width,t.x+t.width)-r,height:Math.max(e.y+e.height,t.y+t.height)-o}}let ez={getElementInfo:function(e){let t=function e(t,r){let o=window.__REACT_DEVTOOLS_GLOBAL_HOOK__?.renderers,n=o?.values();if(o?.size&&n){for(let e of Array.from(n))if(e.findFiberByHostInstance){let o=e.findFiberByHostInstance(t);if(o)if(r)return eE(o)?.fiber||null;else return o}}else{let e=Object.keys(t).find(e=>e.startsWith("__reactFiber")||e.startsWith("__reactInternalInstance"));if(e){let o=t[e];if(o)if(r)return eE(o)?.fiber||null;else return o}}return t.parentElement?e(t.parentElement,r):null}(e,!1);if(t){let{componentBox:r}=function(e){let t=e.stateNode;if(!t||!(t instanceof HTMLElement))throw Error("This functions works only for Fibres with HTMLElement stateNode");let r=t.getBoundingClientRect(),o=ek(e)&&e._debugOwner?e._debugOwner:e;for(;o._debugOwner||o.return;){let e=(o=o._debugOwner||o.return).stateNode;if(!e||!(e instanceof HTMLElement))return{component:o,componentBox:function e(t,r=0){let o;return(function(e){let t=[],r=e.child;for(;r;)t.push(r),r=r.sibling;return t})(t).forEach(t=>{let n=eS(t);!n&&r<6&&(n=e(t,r+1)||null),n&&(n.width<=0||n.height<=0||(o=o?eC(o,n):n))}),o}(o)||r};r=eC(r,e.getBoundingClientRect())}throw Error("Could not find root component")}(t),o=ex(t,eE(t)?.source);return["Not found","Anonymous"].includes(o.label)?null:(ek(t)&&(o.label=`${o.label}(styled)`),o.label=`${o.label} - ${e.tagName.toLocaleLowerCase()}`,{thisElement:{box:eS(t)||e.getBoundingClientRect(),...o},htmlElement:e,componentBox:r})}return null}};new WeakMap;let eA={getElementInfo:function(e){if(e.__svelte_meta){let{loc:t}=e.__svelte_meta;return{thisElement:{box:e.getBoundingClientRect(),label:e.nodeName.toLowerCase(),link:{column:t.column+1,line:t.line+1,filePath:t.file}},htmlElement:e,componentBox:e.getBoundingClientRect()}}return null}},e_={getElementInfo:function(e){let t=e.__vueParentComponent;if(t){if(!t.type)return null;let r=function e(t){let r=null;return t?.subTree?.children&&t?.subTree?.children instanceof Array&&t?.subTree?.children.forEach(t=>{var o;let n=(o=t).el instanceof HTMLElement?o.el.getBoundingClientRect():o.component?e(o.component):null;n&&(n.width<=0||n.height<=0||(r=r?eC(r,n):n))}),r}(t),o=t.type.file||t.type.__file,n=t.type.name||t.type.__name;if(o&&n)return{thisElement:{box:e.getBoundingClientRect(),label:`${n} - ${e.tagName.toLocaleLowerCase()}`,link:{column:0,line:0,filePath:o}},htmlElement:e,componentBox:r||e.getBoundingClientRect()}}return null}},e$={randomUUID:"undefined"!=typeof crypto&&crypto.randomUUID&&crypto.randomUUID.bind(crypto)},eM=new Uint8Array(16),eL=[];for(let e=0;e<256;++e)eL.push((e+256).toString(16).slice(1));let eT=function(e,r,o){if(e$.randomUUID&&!r&&!e)return e$.randomUUID();let n=(e=e||{}).random??e.rng?.()??function(){if(!t){if("undefined"==typeof crypto||!crypto.getRandomValues)throw Error("crypto.getRandomValues() not supported. See https://github.com/uuidjs/uuid#getrandomvalues-not-supported");t=crypto.getRandomValues.bind(crypto)}return t(eM)}();if(n.length<16)throw Error("Random bytes length must be >= 16");if(n[6]=15&n[6]|64,n[8]=63&n[8]|128,r){if((o=o||0)<0||o+16>r.length)throw RangeError(`UUID byte range ${o}:${o+15} is out of buffer bounds`);for(let e=0;e<16;++e)r[o+e]=n[e];return r}return function(e,t=0){return(eL[e[t+0]]+eL[e[t+1]]+eL[e[t+2]]+eL[e[t+3]]+"-"+eL[e[t+4]]+eL[e[t+5]]+"-"+eL[e[t+6]]+eL[e[t+7]]+"-"+eL[e[t+8]]+eL[e[t+9]]+"-"+eL[e[t+10]]+eL[e[t+11]]+eL[e[t+12]]+eL[e[t+13]]+eL[e[t+14]]+eL[e[t+15]]).toLowerCase()}(n)};var eN=er('<svg width=1em height=1em viewBox="0 0 24 24"fill=currentColor><path d="M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2h6z">'),eO=er('<svg width=1em height=1em viewBox="0 0 24 24"fill=currentColor><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z">'),eR=er("<div>"),eI=er('<div style="background:rgb(209, 213, 219);width:1px;height:20px">'),ej=er("<div style=cursor:pointer;pointer-events:auto>"),eB=er('<div><div style="position:absolute;width:max-content;background:#33A033;color:#fff;font-size:12px;font-weight:500;border-radius:8px;display:flex;align-items:center;padding:3px 6px;gap:4px;border:1px solid rgba(29, 78, 216, 0.1);font-family:GeistMono, ui-monospace, SFMono-Regular, Roboto Mono, Menlo, Monaco, Liberation Mono, DejaVu Sans Mono, Courier New, monospace"></div><div style="display:flex;align-items:center;border:1px solid rgba(77, 101, 148, 0.32);background:#fff;height:40px;border-radius:8px;padding:0 10px;pointer-events:auto;user-select:auto;gap:10px;box-shadow:0 16px 36px 0 rgba(0, 0, 0, 0.08), 0 8px 16px 0 rgba(0, 0, 0, 0.06)"><input style=border:none;width:300px;font-size:13px;outline:none;pointer-events:auto><div style=display:flex;align-items:center;gap:16px><div style=font-size:12px;border-radius:4px;display:inline-flex;align-items:center;padding:2px;pointer-events:auto>');let eP=e=>(()=>{var t=eN();return el(t,e,!0,!0),t})(),eU=e=>(()=>{var t=eO();return el(t,e,!0,!0),t})();function eV(e){var t;let r,[o,n]=C(),[i,a]=C(""),l=document.querySelector("#aime-wrapper"),[s,d]=C(),[c,u]=C(null),[p,g]=C(),f=_(()=>o()?.getBoundingClientRect()),w=e=>{let t=e.target;if(s()&&!s()?.isConnected&&d(void 0),r?.contains(t)||o()&&!o()?.isConnected)return void n(void 0);t instanceof HTMLElement&&n(t)},b=e=>{let t=e.target,n=o();n&&!r?.contains(t)&&!l?.contains(t)&&(e.preventDefault(),e.stopPropagation(),a(""),d(n),g(n.getBoundingClientRect()),u(ev.getElementInfo(n)||ez.getElementInfo(n)||e_.getElementInfo(n)||eA.getElementInfo(n)))},h=e=>{"Escape"===e.key&&d(void 0)},m=_(()=>{let e=f();return{position:"fixed",top:`${e?.y}px`,left:`${e?.x}px`,width:`${e?.width}px`,height:`${e?.height}px`,"border-color":"#33A033","border-width":"2px","z-index":0xe8d4a50fff,"pointer-events":"none"}}),y=_(()=>{let e=s(),t=p();if(e&&t)return{position:"fixed",top:`${t.y}px`,left:`${t.x}px`,width:`${t.width}px`,height:`${t.height}px`,"border-color":"#33A033","border-width":"1px","z-index":0xe8d4a50ffe,"pointer-events":"none"}}),v=_(()=>{let e=s(),t=p();if(!e||!t)return;let r=window.innerWidth-t.left>391?0:void 0,o=window.innerWidth-t.left>391?void 0:0,n="0px",i=t.top<27,a=window.innerHeight-t.bottom<46;return{top:i&&a?"6px":i?"calc(100% + 52px)":a?"-73px":"-27px",left:r,right:o}}),x=_(()=>{let e=s(),t=p();if(!e||!t)return;let r=window.innerWidth-t.left>391?0:void 0,o=window.innerWidth-t.left>391?void 0:0,n=window.innerHeight-t.bottom<46,i=t.top<73,a="0px";return{position:"absolute",top:n&&i?"33px":n||i?i?"calc(100% + 6px)":"-46px":"calc(100% + 6px)",left:r,right:o}}),k=()=>{o()&&n(void 0)},E=()=>{let e=s();e&&g(e.getBoundingClientRect())},S=()=>{k(),E()},L=()=>{if(!i())return;let e=c();window.parent.postMessage({type:"__aime_add_ui_query",payload:{file_name:e?.thisElement.link?.filePath,component_name:e?.thisElement.label,line:e?.thisElement.link?.line,column:e?.thisElement.link?.column,tag_name:s()?.tagName.toLowerCase(),query:i(),id:eT()}},"*"),d(void 0)},T=()=>{let e=c();window.parent.postMessage({type:"__aime_jump_code",payload:{file_name:e?.thisElement.link?.filePath,line:e?.thisElement.link?.line,column:e?.thisElement.link?.column}},"*")},N=e=>{"Enter"===e.key&&i()&&L()};return t=()=>{let e=[document];for(let t of(document.querySelectorAll("*").forEach(t=>{"aime-wrapper"!==t.id&&t.shadowRoot&&e.push(t.shadowRoot)}),e))t.addEventListener("mouseover",w,{capture:!0}),t.addEventListener("click",b,{capture:!0});window.addEventListener("keydown",h),window.addEventListener("resize",S),M(()=>{for(let t of e)t.removeEventListener("mouseover",w,{capture:!0}),t.removeEventListener("click",b,{capture:!0});window.removeEventListener("keydown",h),window.removeEventListener("resize",S)})},A(()=>$(t)),A(()=>{let e=[],t=o()?.parentElement;for(;t;)t.addEventListener("scroll",k),e.push(t),t=t.parentElement;M(()=>{e.forEach(e=>e.removeEventListener("scroll",k))})}),A(()=>{let e=[],t=s()?.parentElement;for(;t;)t.addEventListener("scroll",E),e.push(t),t=t.parentElement;M(()=>{e.forEach(e=>e.removeEventListener("scroll",E))})}),X(q,{get when(){return o()||s()},get children(){var O=eR(),R=r;return"function"==typeof R?$(()=>R(O,void 0)):r=O,es(O,X(q,{get when(){return ee(()=>!!s())()&&c()},children:t=>{var r,o,n,l,s,d;return d=(s=(l=(n=(o=(r=eB()).firstChild).nextSibling).firstChild).nextSibling).firstChild,es(o,()=>t().thisElement.label),l.$input=e=>{a(e.currentTarget.value)},l.$keydown=N,d.$click=L,es(d,X(eP,{})),es(s,X(q,{get when(){return!!(e.canJumpCode&&c())},get children(){var u;return[eI(),((u=ej()).$click=T,es(u,X(eU,{})),u)]}}),null),z(e=>{var t=y(),a={...v()},s={...x(),"z-index":eF},u=c()?"输入描述，让 Aime 帮你修改":"该元素暂不支持圈选，请联系 oncall",p=!c(),g=i()?"pointer":"not-allowed",f=i()?"#060e1f":"#444c5c",w=i()?"#fff":"#c7cdd9";return e.e=ei(r,t,e.e),e.t=ei(o,a,e.t),e.a=ei(n,s,e.a),u!==e.o&&en(l,"placeholder",e.o=u),p!==e.i&&(l.disabled=e.i=p),g!==e.n&&ea(d,"cursor",e.n=g),f!==e.s&&ea(d,"background",e.s=f),w!==e.h&&ea(d,"color",e.h=w),e},{e:void 0,t:void 0,a:void 0,o:void 0,i:void 0,n:void 0,s:void 0,h:void 0}),z(()=>l.value=i()),r}}),null),es(O,X(q,{get when(){return ee(()=>!!o())()&&s()!==o()},get children(){var I=eR();return z(e=>ei(I,m(),e)),I}}),null),O}})}function eD(){var e;let[t,r]=C(!1),[o,n]=C(!1),i=e=>{"__aime_show_ui_select"===e.data.type&&r(e.data?.payload?.showUISelect),"__aime_can_jump_code"===e.data.type&&n(e.data?.payload?.canJumpCode),"aime-reload-preview"===e.data.type&&window.location.reload()};return e=()=>(window.addEventListener("message",i),()=>{window.removeEventListener("message",i)}),A(()=>$(e)),X(q,{get when(){return t()},get children(){return X(eV,{get canJumpCode(){return o()}})}})}eo(["keydown","input","click"]);let eF=0x7fffffff;return!function(){if("undefined"==typeof window||"undefined"==typeof document||document.getElementById("aime-wrapper"))return;console.log("inject runtime script");let e=document.createElement("style");e.id="aime-style",e.innerHTML=`
+      #aime-layer {
+        all: initial;
+        pointer-events: none;
+        font-family: Helvetica, sans-serif, Arial;
+      }
+      #aime-layer * {
+        box-sizing: border-box;
+      }
+      #aime-labels-wrapper {
+        display: flex;
+        gap: 8px;
+      }
+      .aime-tree-node:hover {
+        background-color: #eee;
+      }
+      ${r}
+    `;let t=document.createElement("style");t.id="aime-global-style",t.innerHTML=`
+      #aime-wrapper {
+        z-index: ${eF};
+        // pointer-events: none;
+        position: fixed;
+      }
+      .aime-active-pointer * {
+        cursor: pointer !important;
+      }
+    `;let o=document.createElement("div");o.setAttribute("id","aime-wrapper");let n=o.attachShadow({mode:"open"}),i=document.createElement("div");i.setAttribute("id","aime-layer"),n.appendChild(e),n.appendChild(i),document.body.appendChild(o),document.head.appendChild(t),window.parent.postMessage({type:"__aime_can_select_ui",payload:{canSelectUI:!0}},"*"),function(e,t,r,o={}){let n;(function(e,t){let r=x,o=y,n=0===e.length,i=void 0===t?o:t,a=n?m:{owned:null,cleanups:null,context:i?i.context:null,owner:i},l=n?e:()=>e(()=>$(()=>D(a)));y=a,x=null;try{return B(l,!0)}finally{x=r,y=o}})(r=>{n=r,t===document?e():es(t,e(),t.firstChild?null:void 0,void 0)},o.owner),()=>{n(),t.textContent=""}}(()=>X(eD,{}),i)}(),{}})());;;
+           
+</script><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Noto Sans SC, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-x-0{left:0px;right:0px}.inset-y-0{top:0px;bottom:0px}.right-\[-120px\]{right:-120px}.top-0{top:0px}.z-0{z-index:0}.z-10{z-index:10}.col-span-4{grid-column:span 4 / span 4}.col-span-8{grid-column:span 8 / span 8}.mx-auto{margin-left:auto;margin-right:auto}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.ml-2{margin-left:0.5rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-4{height:1rem}.h-\[420px\]{height:420px}.min-h-screen{min-height:100vh}.w-4{width:1rem}.w-72{width:18rem}.w-full{width:100%}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}@keyframes fadeInUp{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}.animate-fadeInUp{animation:fadeInUp 0.7s ease-out both}.list-disc{list-style-type:disc}.grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-10{gap:2.5rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-y-1\.5{row-gap:0.375rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-primary-100\/15{border-color:rgb(224 231 255 / 0.15)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.bg-emerald-400\/90{background-color:rgb(52 211 153 / 0.9)}.bg-emerald-500\/15{background-color:rgb(16 185 129 / 0.15)}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-indigo-500\/15{background-color:rgb(99 102 241 / 0.15)}.bg-orange-500\/15{background-color:rgb(249 115 22 / 0.15)}.bg-primary-500{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-primary-500\/15{background-color:rgb(79 70 229 / 0.15)}.bg-sky-500\/15{background-color:rgb(14 165 233 / 0.15)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-slate-900\/70{background-color:rgb(15 23 42 / 0.7)}.bg-slate-900\/80{background-color:rgb(15 23 42 / 0.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-primary-500\/25{--tw-gradient-from:rgb(79 70 229 / 0.25) var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-primary-600\/40{--tw-gradient-from:rgb(67 56 202 / 0.4) var(--tw-gradient-from-position);--tw-gradient-to:rgb(67 56 202 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-950{--tw-gradient-from:#020617 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 6 23 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-cyan-400\/10{--tw-gradient-to:rgb(34 211 238 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(34 211 238 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgb(15 23 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-950{--tw-gradient-to:rgb(2 6 23 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #020617 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-emerald-400\/10{--tw-gradient-to:rgb(52 211 153 / 0.1) var(--tw-gradient-to-position)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.to-slate-950{--tw-gradient-to:#020617 var(--tw-gradient-to-position)}.p-3{padding:0.75rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-10{padding-bottom:2.5rem}.pb-6{padding-bottom:1.5rem}.pb-8{padding-bottom:2rem}.pl-5{padding-left:1.25rem}.pt-10{padding-top:2.5rem}.text-left{text-align:left}.align-baseline{vertical-align:baseline}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.16em\]{letter-spacing:0.16em}.tracking-\[0\.18em\]{letter-spacing:0.18em}.tracking-tight{letter-spacing:-0.025em}.text-amber-300\/90{color:rgb(252 211 77 / 0.9)}.text-emerald-200{--tw-text-opacity:1;color:rgb(167 243 208 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-50{--tw-text-opacity:1;color:rgb(236 253 245 / var(--tw-text-opacity, 1))}.text-fuchsia-300\/90{color:rgb(240 171 252 / 0.9)}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-orange-200{--tw-text-opacity:1;color:rgb(254 215 170 / var(--tw-text-opacity, 1))}.text-primary-100\/90{color:rgb(224 231 255 / 0.9)}.text-primary-600{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-primary-700{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-sky-200{--tw-text-opacity:1;color:rgb(186 230 253 / var(--tw-text-opacity, 1))}.text-sky-300\/90{color:rgb(125 211 252 / 0.9)}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-100\/90{color:rgb(241 245 249 / 0.9)}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-200\/80{color:rgb(226 232 240 / 0.8)}.text-slate-200\/90{color:rgb(226 232 240 / 0.9)}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-300\/90{color:rgb(203 213 225 / 0.9)}.text-slate-50{--tw-text-opacity:1;color:rgb(248 250 252 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.opacity-70{opacity:0.7}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-soft{--tw-shadow:0 18px 45px rgba(15, 23, 42, 0.18);--tw-shadow-colored:0 18px 45px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.blur-3xl{--tw-blur:blur(64px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-emerald-400\/30:hover{background-color:rgb(52 211 153 / 0.3)}.hover\:bg-primary-600:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-400\/30:hover{background-color:rgb(56 189 248 / 0.3)}.hover\:text-primary-50:hover{--tw-text-opacity:1;color:rgb(238 242 255 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}@media (min-width: 640px){.sm\:flex{display:flex}.sm\:flex-row{flex-direction:row}.sm\:items-start{align-items:flex-start}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pt-14{padding-top:3.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-\[1\.4rem\]{font-size:1.4rem}.sm\:text-\[15px\]{font-size:15px}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-\[minmax\(0\2c 2fr\)_minmax\(0\2c 2fr\)_minmax\(0\2c 1\.4fr\)\]{grid-template-columns:minmax(0,2fr) minmax(0,2fr) minmax(0,1.4fr)}}@media (min-width: 1024px){.lg\:block{display:block}.lg\:flex{display:flex}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:justify-end{justify-content:flex-end}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-\[2\.55rem\]{font-size:2.55rem}}</style><style id="aime-global-style">
+      #aime-wrapper {
+        z-index: 2147483647;
+        // pointer-events: none;
+        position: fixed;
+      }
+      .aime-active-pointer * {
+        cursor: pointer !important;
+      }
+    </style><meta name="Reverso extension" content="3.10.373" id="Reverso_extension___elForCheckedInstallExtension"><style>[_nghost-gmh-c33]{--text-blue-blue-secondary: #0a6cc2;--text-base-base-tertiary: #607d8b;--color-new-blue-200: #d9ecfc;--bg-base-quaternary: #eaeef1;--color-black-0: #fff;--bg-base-tertiary: #f7f9f9;--text-base-base-primary: #222c31;--text-base-base-placeholder: #79929d;--line-gray-gray-secondary: #dee4e7;--light-web-feedback-error-secondary: #e45c45;--text-base-base-disabled: #92a6b0;--bg-base-define: #e8f3fc;--text-base-base-secondary: #3b4c55;--text-blue-blue-primary: #2a8bdf;--bg-base-define-blue-hover: #d9ecfc;--color-new-blue-100: #f6fafe;--color-new-blue-100-rgb: 246, 250, 254;--ref-Black-300: #cecece;--light-a-8: rgba(34, 44, 49, .1);--decorative-facebook: #1877f2;--premium-text-text-secondary: #9c7b1e;--color-yellow-premium-700: #ffca31;--rgba-shadow-1: rgba(0, 0, 0, .1);--rgba-shadow-2: rgba(34, 44, 49, .25);--rgba-text-1: rgba(255, 255, 255, .9);--decorative-reverso-blue: #053661;--text-blue-blue-quaternary: #bddef9;--rgba-shadow-3: rgba(0, 0, 0, .14);--rgba-shadow-4: rgba(0, 0, 0, .2);--rgba-shadow-5: rgba(0, 0, 0, .12);--action-secondary-secondary-hovered-2: #E8F3FC}[_nghost-gmh-c33]   .quick-control-panel[_ngcontent-gmh-c33]{cursor:pointer;z-index:1050;display:flex;padding:3px;box-sizing:border-box;border:1px solid var(--line-gray-gray-secondary);border-right:none;background:var(--color-black-0);box-shadow:0 4px 20px 0 var(--light-a-8);border-radius:8px 0 0 8px;width:40px}[_nghost-gmh-c33]   .quick-control-panel__container[_ngcontent-gmh-c33]{position:relative;display:flex;flex-direction:column-reverse;align-items:center;width:32px;height:32px}[_nghost-gmh-c33]   .quick-control-panel__main-button[_ngcontent-gmh-c33]{border:none;background-color:transparent;padding:0;cursor:pointer;display:flex;width:32px;height:32px}[_nghost-gmh-c33]   .quick-control-panel__main-button[_ngcontent-gmh-c33]     svg{width:32px;height:32px}[_nghost-gmh-c33]   .quick-control-panel__icon[_ngcontent-gmh-c33]{width:32px;height:32px;display:flex}[_nghost-gmh-c33]   .quick-control-panel__menu-items[_ngcontent-gmh-c33]{display:flex;flex-direction:column;position:absolute;opacity:0;transition:all .3s ease;pointer-events:none;background:var(--color-black-0);gap:8px;width:40px;padding:8px 3px 0;bottom:36px;box-sizing:border-box;border-radius:8px 0 0;border-top:1px solid var(--line-gray-gray-secondary);border-left:1px solid var(--line-gray-gray-secondary)}[_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]{border-radius:8px;background-color:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transform:translateY(10px);opacity:0;padding:0;transition:opacity .3s ease,transform .3s ease;width:32px;height:32px}[_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]   re-icon-user-menu[_ngcontent-gmh-c33], [_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]   re-icon-settings[_ngcontent-gmh-c33], [_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]   re-icon-one-click[_ngcontent-gmh-c33]{display:flex;width:32px;height:32px}[_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]   re-icon-user-menu[_ngcontent-gmh-c33]     svg, [_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]   re-icon-settings[_ngcontent-gmh-c33]     svg, [_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]   re-icon-one-click[_ngcontent-gmh-c33]     svg{width:32px;height:32px}[_nghost-gmh-c33]   .quick-control-panel__item_active[_ngcontent-gmh-c33]{background-color:var(--text-blue-blue-secondary)}[_nghost-gmh-c33]   .quick-control-panel__item_active[_ngcontent-gmh-c33]     svg.filled path{fill:var(--color-black-0)}[_nghost-gmh-c33]   .quick-control-panel__item_active[_ngcontent-gmh-c33]     svg.stroked path{stroke:var(--color-black-0)}[_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]:not(   .quick-control-panel__item_active)[_ngcontent-gmh-c33]:hover{background-color:var(--bg-base-tertiary)}[_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]:not(   .quick-control-panel__item_active)[_ngcontent-gmh-c33]:hover     svg.filled path{fill:var(--text-blue-blue-secondary)}[_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]:not(   .quick-control-panel__item_active)[_ngcontent-gmh-c33]:hover     svg.stroked path{stroke:var(--text-blue-blue-secondary)}[_nghost-gmh-c33]   .quick-control-panel_expanded[_ngcontent-gmh-c33]{border-radius:0 0 0 8px;border-top:1px solid transparent}[_nghost-gmh-c33]   .quick-control-panel_expanded[_ngcontent-gmh-c33]   .quick-control-panel__menu-items[_ngcontent-gmh-c33]{opacity:1;pointer-events:all}[_nghost-gmh-c33]   .quick-control-panel_expanded[_ngcontent-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]{transform:translateY(0);opacity:1}[_nghost-gmh-c33]   .quick-control-panel_expanded[_ngcontent-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]:nth-child(1){transition-delay:.1s}[_nghost-gmh-c33]   .quick-control-panel_expanded[_ngcontent-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]:nth-child(2){transition-delay:.15s}[_nghost-gmh-c33]   .quick-control-panel_expanded[_ngcontent-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]:nth-child(3){transition-delay:.2s}</style></head>
+  <body class="bg-slate-50 text-slate-900" data-aime-line="163" data-aime-column="3" data-aime-path-name="output/index.html" data-aime-component-name="body">
+    <div class="min-h-screen bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900" data-aime-line="164" data-aime-column="5" data-aime-path-name="output/index.html" data-aime-component-name="div">
+      <!-- 背景装饰 -->
+      <div aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-0 mx-auto h-[420px] max-w-5xl bg-gradient-to-br from-primary-500/25 via-cyan-400/10 to-emerald-400/10 blur-3xl opacity-70" data-aime-line="166" data-aime-column="7" data-aime-path-name="output/index.html" data-aime-component-name="div"></div>
+
+      <!-- 页头导航 -->
+      <header class="relative z-10 border-b border-slate-200 bg-white/90 backdrop-blur" data-aime-line="172" data-aime-column="7" data-aime-path-name="output/index.html" data-aime-component-name="header">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" data-aime-line="173" data-aime-column="9" data-aime-path-name="output/index.html" data-aime-component-name="div">
+          <div class="flex items-center gap-2" data-aime-line="174" data-aime-column="11" data-aime-path-name="output/index.html" data-aime-component-name="div">
+            <div class="leading-tight" data-aime-line="175" data-aime-column="13" data-aime-path-name="output/index.html" data-aime-component-name="div">
+              <div class="text-xs font-medium uppercase tracking-[0.18em] text-primary-700" data-aime-line="176" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                Data · 国际电商
+              </div>
+              <div class="text-sm font-semibold text-slate-900" data-aime-line="179" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                推荐 Foundation 团队
+              </div>
+            </div>
+          </div>
+          <nav class="hidden items-center gap-6 text-xs font-medium text-slate-200 sm:flex" data-aime-line="184" data-aime-column="11" data-aime-path-name="output/index.html" data-aime-component-name="nav">
+            <a href="https://240196483c27.aime-app.bytedance.net/#highlights" class="transition hover:text-white" data-aime-line="185" data-aime-column="13" data-aime-path-name="output/index.html" data-aime-component-name="a">团队亮点</a>
+            <a href="https://240196483c27.aime-app.bytedance.net/#jobs" class="transition hover:text-white" data-aime-line="186" data-aime-column="13" data-aime-path-name="output/index.html" data-aime-component-name="a">热招岗位</a>
+            <a href="https://240196483c27.aime-app.bytedance.net/#join-us" class="transition hover:text-white" data-aime-line="187" data-aime-column="13" data-aime-path-name="output/index.html" data-aime-component-name="a">如何加入</a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- 主体内容 -->
+      <main class="relative z-10" data-aime-line="193" data-aime-column="7" data-aime-path-name="output/index.html" data-aime-component-name="main">
+        <!-- Hero -->
+        <section class="px-4 pt-10 pb-8 sm:px-6 sm:pt-14 lg:px-8 lg:pt-18" data-aime-line="195" data-aime-column="9" data-aime-path-name="output/index.html" data-aime-component-name="section">
+          <div class="mx-auto flex max-w-6xl flex-col gap-10 lg:flex-row lg:items-center" data-aime-line="196" data-aime-column="11" data-aime-path-name="output/index.html" data-aime-component-name="div">
+            <div class="max-w-xl animate-fadeInUp" data-aime-line="197" data-aime-column="13" data-aime-path-name="output/index.html" data-aime-component-name="div">
+              <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-900/60 px-2 py-1 text-[11px] text-slate-200" data-aime-line="198" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-400/90 text-[9px] font-bold text-slate-950" data-aime-line="199" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="span">●</span>
+                <span class="font-semibold tracking-[0.18em] text-slate-200/80" data-aime-line="200" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="span">FOUNDATION MODEL · GENERATIVE RECOMMENDER</span>
+              </div>
+              <h1 class="mt-5 text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl lg:text-[2.55rem]" data-aime-line="202" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="h1">
+                打造下一代推荐系统
+                <span class="block text-lg font-medium text-primary-100/90 sm:text-xl" data-aime-line="204" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="span">
+                  国际电商 Foundation Model 团队火热招聘中
+                </span>
+              </h1>
+              <p class="mt-4 text-sm leading-relaxed text-slate-200/90 sm:text-[15px]" data-aime-line="208" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                我们是 <span class="font-medium" data-aime-line="209" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="span">Data - 国际电商 - 推荐 Foundation 团队</span>。我们相信，推荐的未来不止于预测点击，
+                而是要真正理解用户意图，创造人与内容之间全新的连接。
+              </p>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300/90 sm:text-[15px]" data-aime-line="212" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                团队正在构建跨场景共享的 <span class="font-semibold" data-aime-line="213" data-aime-column="30" data-aime-path-name="output/index.html" data-aime-component-name="span">推荐基础模型 (Foundation Model)</span>，探索由事件序列驱动的
+                <span class="font-semibold" data-aime-line="214" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="span">生成式推荐</span> 新范式，将 <span class="font-medium" data-aime-line="214" data-aime-column="64" data-aime-path-name="output/index.html" data-aime-component-name="span">LLM、多模态理解、强化学习与系统优化</span>
+                深度融合，推动推荐系统从被动预测进化为能与用户自然交互的
+                <span class="font-semibold" data-aime-line="216" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="span">通用推荐系统</span>。
+              </p>
+              <div class="mt-6 flex flex-wrap items-center gap-3" data-aime-line="218" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                <a href="https://240196483c27.aime-app.bytedance.net/#jobs" class="inline-flex items-center justify-center rounded-full bg-primary-500 px-5 py-2.5 text-xs font-semibold text-white shadow-soft transition hover:bg-primary-600" data-aime-line="219" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                  查看热招岗位
+                </a>
+                <a href="https://240196483c27.aime-app.bytedance.net/#onetrans" class="inline-flex items-center justify-center rounded-full border border-white/15 bg-slate-900/70 px-4 py-2.5 text-xs font-medium text-slate-100 transition hover:border-primary-400/60 hover:text-primary-50" data-aime-line="225" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                  了解 OneTrans 核心方向
+                </a>
+              </div>
+            </div>
+            <div class="flex-1 lg:flex lg:justify-end" data-aime-line="233" data-aime-column="13" data-aime-path-name="output/index.html" data-aime-component-name="div">
+              <div class="relative w-full max-w-lg rounded-3xl border border-slate-200 bg-white p-5 shadow-sm" data-aime-line="234" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                <div class="mb-4 flex items-center justify-between gap-3" data-aime-line="237" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                  <div data-aime-line="238" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-600" data-aime-line="239" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                      招聘速览
+                    </p>
+                    <p class="mt-1 text-sm font-medium text-slate-900" data-aime-line="242" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                      推荐大模型算法工程师 &amp; 实习生
+                    </p>
+                  </div>
+                  <div class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] text-slate-700" data-aime-line="246" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                    工作地点：<span class="font-medium" data-aime-line="247" data-aime-column="26" data-aime-path-name="output/index.html" data-aime-component-name="span">北京｜上海｜杭州</span>
+                  </div>
+                </div>
+                <dl class="mt-1.5 grid grid-cols-12 gap-y-1.5 text-[12px]" data-aime-line="250" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="dl">
+                  <dt class="col-span-4 text-[11px] font-medium text-slate-500" data-aime-line="251" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="dt">核心方向</dt>
+                  <dd class="col-span-8 text-[12px] leading-relaxed text-slate-800 text-left" data-aime-line="252" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="dd">
+                    Foundation · OneTrans 基座
+                  </dd>
+                  <dt class="col-span-4 text-[11px] font-medium text-slate-500" data-aime-line="255" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="dt">技术栈</dt>
+                  <dd class="col-span-8 text-[12px] leading-relaxed text-slate-800 text-left" data-aime-line="256" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="dd">
+                    LLM / 多模态 / 强化学习 / 大规模系统优化
+                  </dd>
+                  <dt class="col-span-4 text-[11px] font-medium text-slate-500" data-aime-line="259" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="dt">开放人群</dt>
+                  <dd class="col-span-8 text-[12px] leading-relaxed text-slate-800 text-left" data-aime-line="260" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="dd">
+                    社招工程师、2027届Byteintern&amp;筋斗云实习生
+                  </dd>
+                </dl>
+                <div class="mt-4 flex flex-wrap gap-2 text-[11px]" data-aime-line="264" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                  <span class="rounded-full bg-emerald-500/15 px-2.5 py-1 text-emerald-300" data-aime-line="265" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="span">大规模推荐系统</span>
+                  <span class="rounded-full bg-indigo-500/15 px-2.5 py-1 text-indigo-200" data-aime-line="266" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="span">LLM4Rec</span>
+                  <span class="rounded-full bg-sky-500/15 px-2.5 py-1 text-sky-200" data-aime-line="267" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="span">多模态理解</span>
+                  <span class="rounded-full bg-orange-500/15 px-2.5 py-1 text-orange-200" data-aime-line="268" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="span">强化学习</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- OneTrans 核心方向 -->
+        <section id="onetrans" class="px-4 pb-6 sm:px-6 lg:px-8" data-aime-line="276" data-aime-column="9" data-aime-path-name="output/index.html" data-aime-component-name="section">
+          <div class="mx-auto max-w-5xl" data-aime-line="277" data-aime-column="11" data-aime-path-name="output/index.html" data-aime-component-name="div">
+            <div class="relative overflow-hidden rounded-3xl border border-primary-100/15 bg-gradient-to-br from-primary-600/40 via-slate-900 to-slate-950 p-6 shadow-soft sm:p-8" data-aime-line="278" data-aime-column="13" data-aime-path-name="output/index.html" data-aime-component-name="div">
+              <div class="absolute inset-y-0 right-[-120px] hidden w-72 rounded-full bg-primary-400/20 blur-3xl lg:block" data-aime-line="281" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div"></div>
+              <div class="relative" data-aime-line="282" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                <div data-aime-line="283" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                  <h2 class="text-sm font-semibold tracking-[0.16em] text-primary-100/90" data-aime-line="284" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="h2">
+                    核心方向 · ONE TRANS
+                  </h2>
+                  <p class="mt-3 text-xl font-semibold text-slate-50 sm:text-[1.4rem]" data-aime-line="287" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                    OneTrans 统一 Transformer 基座
+                    <a href="https://arxiv.org/pdf/2510.26104" target="_blank" rel="noreferrer" class="ml-2 align-baseline text-[12px] font-medium text-primary-700 hover:underline" data-aime-line="289" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                      查看论文（arXiv）
+                    </a>
+                  </p>
+                  <p class="mt-3 text-sm leading-relaxed text-slate-100/90 sm:text-[15px]" data-aime-line="294" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                    <span class="font-semibold" data-aime-line="295" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="span">OneTrans</span> 是团队当前的核心重点工作之一。它是一个面向多业务、多场景的
+                    <span class="font-medium" data-aime-line="296" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="span">统一 Transformer 基座</span>，通过统一的建模与推理，承载推荐基础模型的长期演进，支撑国际电商多种关键场景。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 团队亮点与工作方向 -->
+        <section id="highlights" class="px-4 pb-10 sm:px-6 lg:px-8" data-aime-line="305" data-aime-column="9" data-aime-path-name="output/index.html" data-aime-component-name="section">
+          <div class="mx-auto max-w-5xl" data-aime-line="306" data-aime-column="11" data-aime-path-name="output/index.html" data-aime-component-name="div">
+            <div class="mb-6 flex items-end justify-between gap-4" data-aime-line="307" data-aime-column="13" data-aime-path-name="output/index.html" data-aime-component-name="div">
+              <div data-aime-line="308" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                <h2 class="text-lg font-semibold text-slate-50 sm:text-xl" data-aime-line="309" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="h2">团队亮点与工作方向</h2>
+              </div>
+            </div>
+            <div class="grid gap-4 md:grid-cols-2" data-aime-line="312" data-aime-column="13" data-aime-path-name="output/index.html" data-aime-component-name="div">
+              <div class="rounded-2xl border border-slate-200 bg-white p-5" data-aime-line="313" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                <h3 class="text-sm font-semibold text-slate-900" data-aime-line="314" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="h3">跨场景统一的推荐基础模型</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-700" data-aime-line="315" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                  面向多业务、多场景构建统一的 <span class="font-medium" data-aime-line="316" data-aime-column="34" data-aime-path-name="output/index.html" data-aime-component-name="span">推荐基础模型 (Foundation Model)</span>，打通召回、排序、重混排的全链路，服务国际电商核心业务场景。
+                </p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-white p-5" data-aime-line="319" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                <h3 class="text-sm font-semibold text-slate-900" data-aime-line="320" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="h3">事件序列驱动的生成式推荐</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-700" data-aime-line="321" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                  以用户与内容的事件序列为核心信号，探索 <span class="font-medium" data-aime-line="322" data-aime-column="39" data-aime-path-name="output/index.html" data-aime-component-name="span">生成式推荐</span> 与
+                  <span class="font-medium" data-aime-line="323" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="span">通用推荐系统</span> 的新范式，从单点预测走向对用户需求与场景的整体理解与生成。
+                </p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-white p-5" data-aime-line="326" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                <h3 class="text-sm font-semibold text-slate-900" data-aime-line="327" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="h3">LLM · 多模态 · 强化学习的深度融合</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-700" data-aime-line="328" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                  将 <span class="font-medium" data-aime-line="329" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="span">LLM、多模态理解、强化学习与大规模系统优化</span> 深度结合，既关注模型效果，也关注在线性能、成本与稳定性，实现从研究到工程的闭环。
+                </p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-white p-5" data-aime-line="332" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                <h3 class="text-sm font-semibold text-slate-900" data-aime-line="333" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="h3">兼顾科研与工程落地</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-700" data-aime-line="334" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                  我们尊重原创探索，鼓励成员提出假设、快速验证，并在实际业务中持续迭代。你的代码与论文，都有机会成为下一代推荐系统范式的一部分。
+                </p>
+              </div>
+              <div class="rounded-2xl border border-slate-200 bg-white p-5" data-aime-line="338" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                <h3 class="text-sm font-semibold text-slate-900" data-aime-line="339" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="h3">强化学习重塑推荐</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-700" data-aime-line="340" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                  打造基于 PostTrain RL Based 的生成式重混排、多题材端到端推荐新范式，探索用多轮强化学习重塑推荐系统和 LTV 价值的关系。
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 热招岗位 -->
+        <section id="jobs" class="px-4 pb-10 sm:px-6 lg:px-8" data-aime-line="349" data-aime-column="9" data-aime-path-name="output/index.html" data-aime-component-name="section">
+          <div class="mx-auto max-w-5xl" data-aime-line="350" data-aime-column="11" data-aime-path-name="output/index.html" data-aime-component-name="div">
+            <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between" data-aime-line="351" data-aime-column="13" data-aime-path-name="output/index.html" data-aime-component-name="div">
+              <div data-aime-line="352" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                <h2 class="text-lg font-semibold text-slate-50 sm:text-xl" data-aime-line="353" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="h2">热招岗位</h2>
+                <p class="mt-1 text-sm text-slate-300" data-aime-line="354" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                  面向大规模推荐系统、大模型与相关方向的工程师与实习生，工作地点为
+                  <span class="font-medium" data-aime-line="356" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="span">北京｜上海｜杭州</span>。
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-6" data-aime-line="361" data-aime-column="13" data-aime-path-name="output/index.html" data-aime-component-name="div">
+              <!-- 岗位 1：社招工程师 -->
+              <article class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-5 shadow-soft sm:p-6" data-aime-line="363" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="article">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between" data-aime-line="364" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                  <div data-aime-line="365" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-amber-300/90" data-aime-line="366" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                      推荐大模型算法工程师 · 社招
+                    </p>
+                    <h3 class="mt-1 text-base font-semibold text-slate-50 sm:text-lg" data-aime-line="369" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="h3">
+                      推荐大模型算法工程师 - 国际电商（社招）
+                    </h3>
+                  </div>
+                  <div class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] text-slate-700" data-aime-line="373" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                    工作地点：<span class="font-medium" data-aime-line="374" data-aime-column="26" data-aime-path-name="output/index.html" data-aime-component-name="span">北京｜上海｜杭州</span>
+                  </div>
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-slate-200" data-aime-line="377" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                  作为 <span class="font-semibold" data-aime-line="378" data-aime-column="22" data-aime-path-name="output/index.html" data-aime-component-name="span">Fundation</span> 架构的核心建设者，你将主导
+                  <span class="font-semibold" data-aime-line="379" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="span">LLM for Recommendation</span> 的前沿建模、推理优化与系统落地，直接影响亿级用户的产品体验。
+                </p>
+                <div class="mt-3 space-y-1 text-sm text-slate-200" data-aime-line="381" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                  <p class="font-semibold text-slate-50" data-aime-line="382" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="p">你将负责：</p>
+                  <ul class="mt-1 list-disc space-y-1 pl-5" data-aime-line="383" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="ul">
+                    <li data-aime-line="384" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="li">参与召回、排序与<span class="font-semibold" data-aime-line="384" data-aime-column="33" data-aime-path-name="output/index.html" data-aime-component-name="span">重混排</span>的策略设计与系统优化，推进多目标权衡与线上效果提升。</li>
+                    <li data-aime-line="385" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="li">围绕 Foundation 的建模与推理优化，在真实业务场景中落地。</li>
+                  </ul>
+                </div>
+                <div class="mt-3 space-y-1 text-sm text-slate-200" data-aime-line="388" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                  <p class="font-semibold text-slate-50" data-aime-line="389" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="p">我们希望你：</p>
+                  <ul class="mt-1 list-disc space-y-1 pl-5" data-aime-line="390" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="ul">
+                    <li data-aime-line="391" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="li">具备大规模推荐系统、搜索或大语言模型相关的研发经验。</li>
+                    <li data-aime-line="392" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="li">对技术充满热情，拥有扎实的编程能力和算法基础。</li>
+                    <li data-aime-line="393" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="li">具备良好的沟通能力和团队合作精神，乐于探索和解决前沿问题。</li>
+                  </ul>
+                </div>
+                <div class="mt-4 grid gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_minmax(0,1.4fr)]" data-aime-line="396" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                  <!-- 内推直达 -->
+                  <div class="rounded-2xl border border-slate-200 bg-white p-3" data-aime-line="398" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-700" data-aime-line="399" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                      内推直达
+                    </p>
+                    <p class="mt-1 text-xs text-slate-300" data-aime-line="402" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="p">点击下方链接，内推你身边的同学/朋友，简历处理优先级更高。</p>
+                    <div class="mt-3 flex flex-wrap gap-2 text-[11px]" data-aime-line="403" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                      <a href="https://people.bytedance.net/hire/referral/position?job_post_id=7591901405788866821" class="inline-flex items-center justify-center rounded-full bg-primary-500/15 px-3 py-1 font-medium text-primary-700 transition hover:bg-emerald-400/30" target="_blank" rel="noreferrer" data-aime-line="404" data-aime-column="23" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                        内推投递 · 北京
+                      </a>
+                      <a href="https://people.bytedance.net/hire/referral/position?job_post_id=7512044224126224647" class="inline-flex items-center justify-center rounded-full bg-primary-500/15 px-3 py-1 font-medium text-primary-700 transition hover:bg-emerald-400/30" target="_blank" rel="noreferrer" data-aime-line="412" data-aime-column="23" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                        内推投递 · 上海
+                      </a>
+                      <a href="https://people.bytedance.net/hire/referral/position?job_post_id=7600413892461185285" class="inline-flex items-center justify-center rounded-full bg-primary-500/15 px-3 py-1 font-medium text-primary-700 transition hover:bg-emerald-400/30" target="_blank" rel="noreferrer" data-aime-line="420" data-aime-column="23" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                        内推投递 · 杭州
+                      </a>
+                    </div>
+                  </div>
+                  <!-- 活水直达 -->
+                  <div class="rounded-2xl border border-slate-200 bg-white p-3" data-aime-line="431" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-700" data-aime-line="432" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                      活水直达
+                    </p>
+                    <p class="mt-1 text-xs text-slate-300" data-aime-line="435" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="p">有兴趣可直接点击下方链接了解活水</p>
+                    <div class="mt-3 flex flex-wrap gap-2 text-[11px]" data-aime-line="436" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                      <a href="https://hrplus.bytedance.com/apps/moves/job/detail/7591901405788866821" class="inline-flex items-center justify-center rounded-full bg-primary-500/15 px-3 py-1 font-medium text-primary-700 transition hover:bg-sky-400/30" target="_blank" rel="noreferrer" data-aime-line="437" data-aime-column="23" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                        在线投递 · 北京
+                      </a>
+                      <a href="https://hrplus.bytedance.com/apps/moves/job/detail/7512044224126224647" class="inline-flex items-center justify-center rounded-full bg-primary-500/15 px-3 py-1 font-medium text-primary-700 transition hover:bg-sky-400/30" target="_blank" rel="noreferrer" data-aime-line="445" data-aime-column="23" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                        在线投递 · 上海
+                      </a>
+                      <a href="https://hrplus.bytedance.com/apps/moves/job/detail/7600413892461185285" class="inline-flex items-center justify-center rounded-full bg-primary-500/15 px-3 py-1 font-medium text-primary-700 transition hover:bg-sky-400/30" target="_blank" rel="noreferrer" data-aime-line="453" data-aime-column="23" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                        在线投递 · 杭州
+                      </a>
+                    </div>
+                  </div>
+                  <!-- 转岗政策 -->
+                  <div class="rounded-2xl border border-slate-200 bg-white p-3" data-aime-line="464" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary-700" data-aime-line="465" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                      转岗政策
+                    </p>
+                    <p class="mt-1 text-xs text-slate-300" data-aime-line="468" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="p">活水同学可先了解转岗规则后与我们沟通</p>
+                    <a href="https://bytedance.larkoffice.com/wiki/wikcnAmNuvhMKtXfHVK2BiNXIXd" class="mt-3 inline-flex items-center justify-center rounded-full bg-primary-500 px-3 py-1.5 text-[11px] font-medium text-white transition hover:bg-primary-600" target="_blank" rel="noreferrer" data-aime-line="469" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                      查看转岗政策
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 岗位 2：推荐大模型算法实习生 (ByteIntern) -->
+              <article class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-5 shadow-soft sm:p-6" data-aime-line="482" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="article">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between" data-aime-line="483" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                  <div data-aime-line="484" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-sky-300/90" data-aime-line="485" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                      推荐大模型算法实习生 · ByteIntern
+                    </p>
+                    <h3 class="mt-1 text-base font-semibold text-slate-50 sm:text-lg" data-aime-line="488" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="h3">
+                      推荐大模型算法实习生 - 国际电商 (ByteIntern)
+                    </h3>
+                  </div>
+                  <div class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] text-slate-700" data-aime-line="492" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                    工作地点：<span class="font-medium" data-aime-line="493" data-aime-column="26" data-aime-path-name="output/index.html" data-aime-component-name="span">北京｜上海｜杭州</span>
+                  </div>
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-slate-200" data-aime-line="496" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                  你将参与推荐基础模型的前沿探索，与优秀的工程师一起，将你的想法落地到真实业务场景，感受从研究到产品的完整链路。
+                </p>
+                <div class="mt-3 space-y-1 text-sm text-slate-200" data-aime-line="499" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                  <p class="font-semibold text-slate-50" data-aime-line="500" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="p">我们希望你：</p>
+                  <ul class="mt-1 list-disc space-y-1 pl-5" data-aime-line="501" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="ul">
+                    <li data-aime-line="502" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="li">面向 <span class="font-medium" data-aime-line="502" data-aime-column="28" data-aime-path-name="output/index.html" data-aime-component-name="span">2027 年毕业生</span>（即 2026 年 9 月至 2027 年 8 月期间毕业）。</li>
+                    <li data-aime-line="503" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="li">对推荐系统、机器学习或大模型领域有浓厚兴趣，愿意深入钻研。</li>
+                    <li data-aime-line="504" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="li">实习表现优异且符合岗位要求的同学，将有机会获得 <span class="font-semibold" data-aime-line="504" data-aime-column="49" data-aime-path-name="output/index.html" data-aime-component-name="span">校招转正 Offer</span>。</li>
+                  </ul>
+                </div>
+                <div class="mt-4 flex flex-wrap gap-2 text-[11px]" data-aime-line="507" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                  <a href="https://people.bytedance.net/hire/referral/position?job_post_id=7600615653612521733&amp;type=2" class="inline-flex items-center justify-center rounded-full bg-emerald-500/15 px-3 py-1 font-medium text-emerald-200 transition hover:bg-emerald-400/30" target="_blank" rel="noreferrer" data-aime-line="508" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                    内推直达 · 北京
+                  </a>
+                  <a href="https://people.bytedance.net/hire/referral/position?job_post_id=7600615284669139205&amp;type=2" class="inline-flex items-center justify-center rounded-full bg-emerald-500/15 px-3 py-1 font-medium text-emerald-200 transition hover:bg-emerald-400/30" target="_blank" rel="noreferrer" data-aime-line="516" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                    内推直达 · 上海
+                  </a>
+                  <a href="https://people.bytedance.net/hire/referral/position?job_post_id=7600610490637289781&amp;type=2" class="inline-flex items-center justify-center rounded-full bg-emerald-500/15 px-3 py-1 font-medium text-emerald-200 transition hover:bg-emerald-400/30" target="_blank" rel="noreferrer" data-aime-line="524" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                    内推直达 · 杭州
+                  </a>
+                </div>
+              </article>
+
+              <!-- 岗位 3：实习生 · 筋斗云人才计划 -->
+              <article class="overflow-hidden rounded-3xl border border-white/10 bg-slate-900/80 p-5 shadow-soft sm:p-6" data-aime-line="536" data-aime-column="15" data-aime-path-name="output/index.html" data-aime-component-name="article">
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between" data-aime-line="537" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                  <div data-aime-line="538" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                    <p class="text-[11px] font-medium uppercase tracking-[0.16em] text-fuchsia-300/90" data-aime-line="539" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                      推荐大模型算法实习生 · 筋斗云人才计划
+                    </p>
+                    <h3 class="mt-1 text-base font-semibold text-slate-50 sm:text-lg" data-aime-line="542" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="h3">
+                      推荐大模型算法实习生 - 国际电商（筋斗云人才计划）
+                    </h3>
+                  </div>
+                  <div class="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] text-slate-700" data-aime-line="546" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                    工作地点：<span class="font-medium" data-aime-line="547" data-aime-column="26" data-aime-path-name="output/index.html" data-aime-component-name="span">北京｜上海｜杭州</span>
+                  </div>
+                </div>
+                <p class="mt-3 text-sm leading-relaxed text-slate-200" data-aime-line="550" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="p">
+                  “筋斗云人才计划”是字节跳动面向全球顶尖博士人才推出的专项实习计划。你将获得具有挑战性的课题、充足的计算资源以及资深导师的一对一指导，在工业界真实场景中验证你的学术构想。
+                </p>
+                <div class="mt-3 space-y-1 text-sm text-slate-200" data-aime-line="553" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                  <p class="font-semibold text-slate-50" data-aime-line="554" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="p">我们希望你：</p>
+                  <ul class="mt-1 list-disc space-y-1 pl-5" data-aime-line="555" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="ul">
+                    <li data-aime-line="556" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="li">面向 <span class="font-medium" data-aime-line="556" data-aime-column="28" data-aime-path-name="output/index.html" data-aime-component-name="span">2023 年 9 月至 2027 年 8 月</span> 期间毕业的博士同学。</li>
+                    <li data-aime-line="557" data-aime-column="21" data-aime-path-name="output/index.html" data-aime-component-name="li">在机器学习、自然语言处理、推荐系统等一个或多个领域有深入研究与实践。</li>
+                  </ul>
+                </div>
+                <div class="mt-4 flex flex-wrap gap-3" data-aime-line="560" data-aime-column="17" data-aime-path-name="output/index.html" data-aime-component-name="div">
+                  <a href="https://people.bytedance.net/hire/referral/position?job_post_id=7478531302782830866&amp;type=2" class="inline-flex items-center justify-center rounded-full bg-emerald-500/20 px-4 py-2 text-xs font-semibold text-emerald-50 transition hover:bg-emerald-400/30" target="_blank" rel="noreferrer" data-aime-line="561" data-aime-column="19" data-aime-path-name="output/index.html" data-aime-component-name="a">
+                    内推直达
+                  </a>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- 如何加入我们 / FAQ -->
+        <section id="join-us" class="px-4 pb-10 sm:px-6 lg:px-8" data-aime-line="577" data-aime-column="9" data-aime-path-name="output/index.html" data-aime-component-name="section">
+        </section>
+
+      </main>
+
+      <!-- 页脚 -->
+      <footer class="border-t border-slate-200 bg-slate-50" data-aime-line="583" data-aime-column="7" data-aime-path-name="output/index.html" data-aime-component-name="footer">
+        <div class="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-5 text-[11px] text-slate-600 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8" data-aime-line="584" data-aime-column="9" data-aime-path-name="output/index.html" data-aime-component-name="div">
+          <p data-aime-line="585" data-aime-column="11" data-aime-path-name="output/index.html" data-aime-component-name="p">
+            © 2026 Data - 国际电商 - 推荐 Foundation 团队 · 推荐基础模型 / 生成式推荐 / 通用推荐系统
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 基础交互与错误日志 -->
+    <script data-aime-line="593" data-aime-column="5" data-aime-path-name="output/index.html" data-aime-component-name="script">
+      // 平滑滚动，不影响浏览器默认行为
+      document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+          var targetId = this.getAttribute('href').slice(1);
+          var target = document.getElementById(targetId);
+          if (target) {
+            e.preventDefault();
+            window.scrollTo({ top: target.offsetTop - 72, behavior: 'smooth' });
+          }
+        });
+      });
+
+      // 外部资源加载失败时记录错误，但不影响页面渲染
+      window.addEventListener(
+        'error',
+        function (event) {
+          var target = event.target || event.srcElement;
+          if (!target) return;
+          var tag = target.tagName;
+          if (tag === 'LINK' || tag === 'SCRIPT' || tag === 'IMG') {
+            console.error('资源加载失败：', {
+              tag: tag,
+              src: target.href || target.src || '',
+            });
+          }
+        },
+        true
+      );
+    </script>
+  
+
+<div id="aime-wrapper"><template shadowrootmode="open"><style id="aime-style">
+      #aime-layer {
+        all: initial;
+        pointer-events: none;
+        font-family: Helvetica, sans-serif, Arial;
+      }
+      #aime-layer * {
+        box-sizing: border-box;
+      }
+      #aime-labels-wrapper {
+        display: flex;
+        gap: 8px;
+      }
+      .aime-tree-node:hover {
+        background-color: #eee;
+      }
+      *, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+/*
+! tailwindcss v3.4.18 | MIT License | https://tailwindcss.com
+*/
+
+/*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  /* 1 */
+  border-width: 0;
+  /* 2 */
+  border-style: solid;
+  /* 2 */
+  border-color: #e5e7eb;
+  /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5;
+  /* 1 */
+  -webkit-text-size-adjust: 100%;
+  /* 2 */
+  -moz-tab-size: 4;
+  /* 3 */
+  -o-tab-size: 4;
+     tab-size: 4;
+  /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* 4 */
+  font-feature-settings: normal;
+  /* 5 */
+  font-variation-settings: normal;
+  /* 6 */
+  -webkit-tap-highlight-color: transparent;
+  /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0;
+  /* 1 */
+  line-height: inherit;
+  /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0;
+  /* 1 */
+  color: inherit;
+  /* 2 */
+  border-top-width: 1px;
+  /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+          text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  /* 1 */
+  font-feature-settings: normal;
+  /* 2 */
+  font-variation-settings: normal;
+  /* 3 */
+  font-size: 1em;
+  /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0;
+  /* 1 */
+  border-color: inherit;
+  /* 2 */
+  border-collapse: collapse;
+  /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
+  /* 1 */
+  font-feature-settings: inherit;
+  /* 1 */
+  font-variation-settings: inherit;
+  /* 1 */
+  font-size: 100%;
+  /* 1 */
+  font-weight: inherit;
+  /* 1 */
+  line-height: inherit;
+  /* 1 */
+  letter-spacing: inherit;
+  /* 1 */
+  color: inherit;
+  /* 1 */
+  margin: 0;
+  /* 2 */
+  padding: 0;
+  /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button {
+  -webkit-appearance: button;
+  /* 1 */
+  background-color: transparent;
+  /* 2 */
+  background-image: none;
+  /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield;
+  /* 1 */
+  outline-offset: -2px;
+  /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button;
+  /* 1 */
+  font: inherit;
+  /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  /* 1 */
+  vertical-align: middle;
+  /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+
+::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+::-webkit-date-and-time-value {
+  min-height: 1.5em;
+}
+
+::-webkit-datetime-edit,::-webkit-datetime-edit-year-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-meridiem-field {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+  -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+}
+
+[multiple],[size]:where(select:not([size="1"])) {
+  background-image: initial;
+  background-position: initial;
+  background-repeat: unset;
+  background-size: initial;
+  padding-right: 0.75rem;
+  -webkit-print-color-adjust: unset;
+          print-color-adjust: unset;
+}
+
+[type='checkbox'],[type='radio'] {
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+  padding: 0;
+  -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+  display: inline-block;
+  vertical-align: middle;
+  background-origin: border-box;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  flex-shrink: 0;
+  height: 1rem;
+  width: 1rem;
+  color: #2563eb;
+  background-color: #fff;
+  border-color: #6b7280;
+  border-width: 1px;
+  --tw-shadow: 0 0 #0000;
+}
+
+[type='checkbox'] {
+  border-radius: 0px;
+}
+
+[type='radio'] {
+  border-radius: 100%;
+}
+
+[type='checkbox']:focus,[type='radio']:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  --tw-ring-inset: var(--tw-empty,/*!*/ /*!*/);
+  --tw-ring-offset-width: 2px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: #2563eb;
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+
+[type='checkbox']:checked,[type='radio']:checked {
+  border-color: transparent;
+  background-color: currentColor;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+[type='checkbox']:checked {
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+}
+
+[type='radio']:checked {
+  background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");
+}
+
+[type='checkbox']:checked:hover,[type='checkbox']:checked:focus,[type='radio']:checked:hover,[type='radio']:checked:focus {
+  border-color: transparent;
+  background-color: currentColor;
+}
+
+[type='checkbox']:indeterminate {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e");
+  border-color: transparent;
+  background-color: currentColor;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+[type='checkbox']:indeterminate:hover,[type='checkbox']:indeterminate:focus {
+  border-color: transparent;
+  background-color: currentColor;
+}
+
+[type='file'] {
+  background: unset;
+  border-color: inherit;
+  border-width: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: unset;
+  line-height: inherit;
+}
+
+[type='file']:focus {
+  outline: 1px solid ButtonText;
+  outline: 1px auto -webkit-focus-ring-color;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.pointer-events-auto {
+  pointer-events: auto;
+}
+
+.visible {
+  visibility: visible;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.collapse {
+  visibility: collapse;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.relative {
+  position: relative;
+}
+
+.-bottom-7 {
+  bottom: -1.75rem;
+}
+
+.-left-1 {
+  left: -0.25rem;
+}
+
+.-left-2 {
+  left: -0.5rem;
+}
+
+.-left-4 {
+  left: -1rem;
+}
+
+.-right-2 {
+  right: -0.5rem;
+}
+
+.-top-1 {
+  top: -0.25rem;
+}
+
+.-top-2 {
+  top: -0.5rem;
+}
+
+.-top-4 {
+  top: -1rem;
+}
+
+.-top-7 {
+  top: -1.75rem;
+}
+
+.bottom-3 {
+  bottom: 0.75rem;
+}
+
+.left-0 {
+  left: 0px;
+}
+
+.left-1 {
+  left: 0.25rem;
+}
+
+.left-1\/2 {
+  left: 50%;
+}
+
+.left-3 {
+  left: 0.75rem;
+}
+
+.top-0 {
+  top: 0px;
+}
+
+.top-1 {
+  top: 0.25rem;
+}
+
+.top-1\/2 {
+  top: 50%;
+}
+
+.z-10 {
+  z-index: 10;
+}
+
+.m-1 {
+  margin: 0.25rem;
+}
+
+.m-2 {
+  margin: 0.5rem;
+}
+
+.m-4 {
+  margin: 1rem;
+}
+
+.-mx-4 {
+  margin-left: -1rem;
+  margin-right: -1rem;
+}
+
+.my-2 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.ml-2 {
+  margin-left: 0.5rem;
+}
+
+.ml-3 {
+  margin-left: 0.75rem;
+}
+
+.mt-1 {
+  margin-top: 0.25rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-3 {
+  margin-top: 0.75rem;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.block {
+  display: block;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+.inline {
+  display: inline;
+}
+
+.flex {
+  display: flex;
+}
+
+.inline-flex {
+  display: inline-flex;
+}
+
+.table {
+  display: table;
+}
+
+.contents {
+  display: contents;
+}
+
+.hidden {
+  display: none;
+}
+
+.h-4 {
+  height: 1rem;
+}
+
+.h-6 {
+  height: 1.5rem;
+}
+
+.h-screen {
+  height: 100vh;
+}
+
+.max-h-full {
+  max-height: 100%;
+}
+
+.w-11 {
+  width: 2.75rem;
+}
+
+.w-4 {
+  width: 1rem;
+}
+
+.w-6 {
+  width: 1.5rem;
+}
+
+.w-60 {
+  width: 15rem;
+}
+
+.w-80 {
+  width: 20rem;
+}
+
+.w-96 {
+  width: 24rem;
+}
+
+.w-\[560px\] {
+  width: 560px;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.w-screen {
+  width: 100vw;
+}
+
+.max-w-2xl {
+  max-width: 42rem;
+}
+
+.max-w-full {
+  max-width: 100%;
+}
+
+.max-w-md {
+  max-width: 28rem;
+}
+
+.max-w-xl {
+  max-width: 36rem;
+}
+
+.flex-shrink {
+  flex-shrink: 1;
+}
+
+.flex-grow {
+  flex-grow: 1;
+}
+
+.grow {
+  flex-grow: 1;
+}
+
+.border-collapse {
+  border-collapse: collapse;
+}
+
+.-translate-x-1 {
+  --tw-translate-x: -0.25rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.-translate-x-1\/2 {
+  --tw-translate-x: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.-translate-x-full {
+  --tw-translate-x: -100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.-translate-y-1 {
+  --tw-translate-y: -0.25rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.-translate-y-1\/2 {
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.translate-x-full {
+  --tw-translate-x: 100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.cursor-auto {
+  cursor: auto;
+}
+
+.cursor-default {
+  cursor: default;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.resize {
+  resize: both;
+}
+
+.list-disc {
+  list-style-type: disc;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-1 {
+  gap: 0.25rem;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-4 {
+  gap: 1rem;
+}
+
+.self-stretch {
+  align-self: stretch;
+}
+
+.overflow-auto {
+  overflow: auto;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.overflow-scroll {
+  overflow: scroll;
+}
+
+.text-ellipsis {
+  text-overflow: ellipsis;
+}
+
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+
+.whitespace-pre-wrap {
+  white-space: pre-wrap;
+}
+
+.break-words {
+  overflow-wrap: break-word;
+}
+
+.break-all {
+  word-break: break-all;
+}
+
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.rounded-full {
+  border-radius: 9999px;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.rounded-md {
+  border-radius: 0.375rem;
+}
+
+.rounded-sm {
+  border-radius: 0.125rem;
+}
+
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+
+.border {
+  border-width: 1px;
+}
+
+.border-2 {
+  border-width: 2px;
+}
+
+.border-solid {
+  border-style: solid;
+}
+
+.border-blue-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(59 130 246 / var(--tw-border-opacity, 1));
+}
+
+.border-gray-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(229 231 235 / var(--tw-border-opacity, 1));
+}
+
+.border-gray-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(209 213 219 / var(--tw-border-opacity, 1));
+}
+
+.border-gray-600 {
+  --tw-border-opacity: 1;
+  border-color: rgb(75 85 99 / var(--tw-border-opacity, 1));
+}
+
+.border-green-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(34 197 94 / var(--tw-border-opacity, 1));
+}
+
+.border-purple-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(168 85 247 / var(--tw-border-opacity, 1));
+}
+
+.border-red-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(239 68 68 / var(--tw-border-opacity, 1));
+}
+
+.border-sky-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(14 165 233 / var(--tw-border-opacity, 1));
+}
+
+.border-slate-200 {
+  --tw-border-opacity: 1;
+  border-color: rgb(226 232 240 / var(--tw-border-opacity, 1));
+}
+
+.border-slate-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(203 213 225 / var(--tw-border-opacity, 1));
+}
+
+.bg-black {
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
+}
+
+.bg-black\/60 {
+  background-color: rgb(0 0 0 / 0.6);
+}
+
+.bg-black\/70 {
+  background-color: rgb(0 0 0 / 0.7);
+}
+
+.bg-blue-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(59 130 246 / var(--tw-bg-opacity, 1));
+}
+
+.bg-blue-500\/30 {
+  background-color: rgb(59 130 246 / 0.3);
+}
+
+.bg-blue-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(37 99 235 / var(--tw-bg-opacity, 1));
+}
+
+.bg-gray-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
+}
+
+.bg-gray-200 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1));
+}
+
+.bg-gray-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(249 250 251 / var(--tw-bg-opacity, 1));
+}
+
+.bg-gray-700 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(55 65 81 / var(--tw-bg-opacity, 1));
+}
+
+.bg-green-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(220 252 231 / var(--tw-bg-opacity, 1));
+}
+
+.bg-green-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 253 244 / var(--tw-bg-opacity, 1));
+}
+
+.bg-green-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(34 197 94 / var(--tw-bg-opacity, 1));
+}
+
+.bg-green-500\/30 {
+  background-color: rgb(34 197 94 / 0.3);
+}
+
+.bg-orange-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(249 115 22 / var(--tw-bg-opacity, 1));
+}
+
+.bg-orange-500\/30 {
+  background-color: rgb(249 115 22 / 0.3);
+}
+
+.bg-purple-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(168 85 247 / var(--tw-bg-opacity, 1));
+}
+
+.bg-red-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1));
+}
+
+.bg-red-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(239 68 68 / var(--tw-bg-opacity, 1));
+}
+
+.bg-slate-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1));
+}
+
+.bg-slate-300 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(203 213 225 / var(--tw-bg-opacity, 1));
+}
+
+.bg-slate-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1));
+}
+
+.bg-slate-900 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(15 23 42 / var(--tw-bg-opacity, 1));
+}
+
+.bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+
+.bg-yellow-100 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 249 195 / var(--tw-bg-opacity, 1));
+}
+
+.p-0 {
+  padding: 0px;
+}
+
+.p-1 {
+  padding: 0.25rem;
+}
+
+.p-2 {
+  padding: 0.5rem;
+}
+
+.p-3 {
+  padding: 0.75rem;
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.p-6 {
+  padding: 1.5rem;
+}
+
+.p-8 {
+  padding: 2rem;
+}
+
+.px-0 {
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+.px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.py-0 {
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.py-0\.5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+
+.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.pb-0 {
+  padding-bottom: 0px;
+}
+
+.pb-0\.5 {
+  padding-bottom: 0.125rem;
+}
+
+.pb-1 {
+  padding-bottom: 0.25rem;
+}
+
+.pl-2 {
+  padding-left: 0.5rem;
+}
+
+.pl-4 {
+  padding-left: 1rem;
+}
+
+.pr-2 {
+  padding-right: 0.5rem;
+}
+
+.pt-2 {
+  padding-top: 0.5rem;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.text-base {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.lowercase {
+  text-transform: lowercase;
+}
+
+.text-black {
+  --tw-text-opacity: 1;
+  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
+}
+
+.text-blue-500 {
+  --tw-text-opacity: 1;
+  color: rgb(59 130 246 / var(--tw-text-opacity, 1));
+}
+
+.text-blue-600 {
+  --tw-text-opacity: 1;
+  color: rgb(37 99 235 / var(--tw-text-opacity, 1));
+}
+
+.text-gray-300 {
+  --tw-text-opacity: 1;
+  color: rgb(209 213 219 / var(--tw-text-opacity, 1));
+}
+
+.text-gray-400 {
+  --tw-text-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+}
+
+.text-gray-500 {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+
+.text-gray-600 {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1));
+}
+
+.text-gray-700 {
+  --tw-text-opacity: 1;
+  color: rgb(55 65 81 / var(--tw-text-opacity, 1));
+}
+
+.text-gray-900 {
+  --tw-text-opacity: 1;
+  color: rgb(17 24 39 / var(--tw-text-opacity, 1));
+}
+
+.text-green-500 {
+  --tw-text-opacity: 1;
+  color: rgb(34 197 94 / var(--tw-text-opacity, 1));
+}
+
+.text-green-600 {
+  --tw-text-opacity: 1;
+  color: rgb(22 163 74 / var(--tw-text-opacity, 1));
+}
+
+.text-green-700 {
+  --tw-text-opacity: 1;
+  color: rgb(21 128 61 / var(--tw-text-opacity, 1));
+}
+
+.text-green-800 {
+  --tw-text-opacity: 1;
+  color: rgb(22 101 52 / var(--tw-text-opacity, 1));
+}
+
+.text-indigo-600 {
+  --tw-text-opacity: 1;
+  color: rgb(79 70 229 / var(--tw-text-opacity, 1));
+}
+
+.text-orange-500 {
+  --tw-text-opacity: 1;
+  color: rgb(249 115 22 / var(--tw-text-opacity, 1));
+}
+
+.text-purple-500 {
+  --tw-text-opacity: 1;
+  color: rgb(168 85 247 / var(--tw-text-opacity, 1));
+}
+
+.text-red-500 {
+  --tw-text-opacity: 1;
+  color: rgb(239 68 68 / var(--tw-text-opacity, 1));
+}
+
+.text-red-600 {
+  --tw-text-opacity: 1;
+  color: rgb(220 38 38 / var(--tw-text-opacity, 1));
+}
+
+.text-red-800 {
+  --tw-text-opacity: 1;
+  color: rgb(153 27 27 / var(--tw-text-opacity, 1));
+}
+
+.text-sky-500 {
+  --tw-text-opacity: 1;
+  color: rgb(14 165 233 / var(--tw-text-opacity, 1));
+}
+
+.text-sky-700 {
+  --tw-text-opacity: 1;
+  color: rgb(3 105 161 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-400 {
+  --tw-text-opacity: 1;
+  color: rgb(148 163 184 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-500 {
+  --tw-text-opacity: 1;
+  color: rgb(100 116 139 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-700 {
+  --tw-text-opacity: 1;
+  color: rgb(51 65 85 / var(--tw-text-opacity, 1));
+}
+
+.text-slate-800 {
+  --tw-text-opacity: 1;
+  color: rgb(30 41 59 / var(--tw-text-opacity, 1));
+}
+
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+.underline {
+  text-decoration-line: underline;
+}
+
+.opacity-0 {
+  opacity: 0;
+}
+
+.opacity-100 {
+  opacity: 1;
+}
+
+.shadow {
+  --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-lg {
+  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-sm {
+  --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-xl {
+  --tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.outline-none {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.outline {
+  outline-style: solid;
+}
+
+.ring-4 {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+}
+
+.ring-blue-300 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(147 197 253 / var(--tw-ring-opacity, 1));
+}
+
+.ring-blue-800 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(30 64 175 / var(--tw-ring-opacity, 1));
+}
+
+.filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.duration-300 {
+  transition-duration: 300ms;
+}
+
+.hover\:border-slate-400:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(148 163 184 / var(--tw-border-opacity, 1));
+}
+
+.hover\:bg-blue-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(29 78 216 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-gray-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 244 246 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-gray-200:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-green-700:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(21 128 61 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-purple-600:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(147 51 234 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-red-200:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 202 202 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-sky-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(224 242 254 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-slate-100:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-slate-300:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(203 213 225 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-slate-50:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1));
+}
+
+.hover\:bg-white\/30:hover {
+  background-color: rgb(255 255 255 / 0.3);
+}
+
+.hover\:text-gray-100:hover {
+  --tw-text-opacity: 1;
+  color: rgb(243 244 246 / var(--tw-text-opacity, 1));
+}
+
+.hover\:text-sky-900:hover {
+  --tw-text-opacity: 1;
+  color: rgb(12 74 110 / var(--tw-text-opacity, 1));
+}
+
+.hover\:text-slate-600:hover {
+  --tw-text-opacity: 1;
+  color: rgb(71 85 105 / var(--tw-text-opacity, 1));
+}
+
+.hover\:text-slate-800:hover {
+  --tw-text-opacity: 1;
+  color: rgb(30 41 59 / var(--tw-text-opacity, 1));
+}
+
+.hover\:underline:hover {
+  text-decoration-line: underline;
+}
+
+.focus\:border-indigo-500:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(99 102 241 / var(--tw-border-opacity, 1));
+}
+
+.focus\:ring-indigo-200:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(199 210 254 / var(--tw-ring-opacity, 1));
+}
+
+.focus\:ring-indigo-500:focus {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(99 102 241 / var(--tw-ring-opacity, 1));
+}
+
+.active\:bg-red-100:active {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 226 226 / var(--tw-bg-opacity, 1));
+}
+
+.active\:bg-slate-200:active {
+  --tw-bg-opacity: 1;
+  background-color: rgb(226 232 240 / var(--tw-bg-opacity, 1));
+}
+
+.group\/tooltip:hover .group-hover\/tooltip\:visible {
+  visibility: visible;
+}
+
+.group\/tooltip:hover .group-hover\/tooltip\:opacity-100 {
+  opacity: 1;
+}
+
+@media (min-width: 640px) {
+  .sm\:text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+    </style><div id="aime-layer"></div></template></div><div id="synofoto-browser-extension-loaded"></div><div id="Reverso_extension__quick_control_panel" style="z-index: 2147483647; position: relative;"><re-quick-control-panel ng-version="14.2.12"><template shadowrootmode="open"><style>:host{--text-blue-blue-secondary: #0a6cc2;--text-base-base-tertiary: #607d8b;--color-new-blue-200: #d9ecfc;--bg-base-quaternary: #eaeef1;--color-black-0: #fff;--bg-base-tertiary: #f7f9f9;--text-base-base-primary: #222c31;--text-base-base-placeholder: #79929d;--line-gray-gray-secondary: #dee4e7;--light-web-feedback-error-secondary: #e45c45;--text-base-base-disabled: #92a6b0;--bg-base-define: #e8f3fc;--text-base-base-secondary: #3b4c55;--text-blue-blue-primary: #2a8bdf;--bg-base-define-blue-hover: #d9ecfc;--color-new-blue-100: #f6fafe;--color-new-blue-100-rgb: 246, 250, 254;--ref-Black-300: #cecece;--light-a-8: rgba(34, 44, 49, .1);--decorative-facebook: #1877f2;--premium-text-text-secondary: #9c7b1e;--color-yellow-premium-700: #ffca31;--rgba-shadow-1: rgba(0, 0, 0, .1);--rgba-shadow-2: rgba(34, 44, 49, .25);--rgba-text-1: rgba(255, 255, 255, .9);--decorative-reverso-blue: #053661;--text-blue-blue-quaternary: #bddef9;--rgba-shadow-3: rgba(0, 0, 0, .14);--rgba-shadow-4: rgba(0, 0, 0, .2);--rgba-shadow-5: rgba(0, 0, 0, .12);--action-secondary-secondary-hovered-2: #E8F3FC}.cdk-overlay-container,.cdk-global-overlay-wrapper{pointer-events:none;top:0;left:0;height:100%;width:100%}.cdk-overlay-container{position:fixed;z-index:1000}.cdk-overlay-container:empty{display:none}.cdk-global-overlay-wrapper{display:flex;position:absolute;z-index:1000}.cdk-overlay-pane{position:absolute;pointer-events:auto;box-sizing:border-box;z-index:1000;display:flex;max-width:100%;max-height:100%}.cdk-overlay-backdrop{position:absolute;inset:0;z-index:1000;pointer-events:auto;-webkit-tap-highlight-color:rgba(0,0,0,0);transition:opacity .4s cubic-bezier(.25,.8,.25,1);opacity:0}.cdk-overlay-backdrop.cdk-overlay-backdrop-showing{opacity:1}.cdk-high-contrast-active .cdk-overlay-backdrop.cdk-overlay-backdrop-showing{opacity:.6}.cdk-overlay-dark-backdrop{background:rgba(0,0,0,.32)}.cdk-overlay-transparent-backdrop{transition:visibility 1ms linear,opacity 1ms linear;visibility:hidden;opacity:1}.cdk-overlay-transparent-backdrop.cdk-overlay-backdrop-showing{opacity:0;visibility:visible}.cdk-overlay-backdrop-noop-animation{transition:none}.cdk-overlay-connected-position-bounding-box{position:absolute;z-index:1000;display:flex;flex-direction:column;min-width:1px;min-height:1px}.cdk-global-scrollblock{position:fixed;width:100%;overflow-y:scroll}:host{position:fixed;right:0;top:50%}:host *{font-family:Arial,Helvetica,sans-serif!important;direction:ltr}:host .overlay-container,:host .custom-overlay-container{position:fixed;z-index:1070;width:100%;height:100%;top:0;left:0;pointer-events:none}:host .overlay-container:empty,:host .custom-overlay-container:empty{display:none}
+</style><re-sticky-app _nghost-gmh-c33=""><div _ngcontent-gmh-c33="" class="quick-control-panel"><div _ngcontent-gmh-c33="" class="quick-control-panel__container"><button _ngcontent-gmh-c33="" class="quick-control-panel__main-button"><re-icon-reverso _ngcontent-gmh-c33=""><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g><rect width="32" height="32" rx="6" fill="white"></rect><g><g><g><path fill-rule="evenodd" clip-rule="evenodd" d="M14.2255 16.2328C13.8509 16.2328 13.5374 16.6657 13.2739 16.9319C13.0337 17.1746 12.7002 17.325 12.3316 17.325C11.5996 17.325 11.0061 16.7318 11.0061 16.0001C11.0061 15.2684 11.5996 14.6753 12.3316 14.6753C12.7422 14.6753 13.1091 14.8619 13.3523 15.1548C13.5787 15.4276 13.8709 15.8562 14.2255 15.8562C14.5801 15.8562 14.8723 15.4276 15.0987 15.1548C15.3418 14.8619 15.7088 14.6753 16.1194 14.6753C16.5301 14.6753 16.8973 14.862 17.1404 15.1552C17.3665 15.4279 17.6584 15.8562 18.0127 15.8562C18.367 15.8562 18.6589 15.4279 18.885 15.1552C19.1281 14.862 19.4952 14.6753 19.906 14.6753C20.6381 14.6753 21.2315 15.2684 21.2315 16.0001C21.2315 16.7318 20.6381 17.325 19.906 17.325C19.5372 17.325 19.2036 17.1744 18.9633 16.9315C18.7002 16.6655 18.3869 16.2328 18.0127 16.2328C17.6385 16.2328 17.3252 16.6655 17.0621 16.9315C16.8218 17.1744 16.4882 17.325 16.1194 17.325C15.7508 17.325 15.4173 17.1746 15.177 16.9319C14.9136 16.6657 14.6001 16.2328 14.2255 16.2328Z" fill="#157CD5"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M8.30314 7.89468L14.7724 3.07702C15.0267 2.88767 15.3882 3.06905 15.3882 3.38598V6.17745H18.4119C23.8386 6.17745 28.2378 10.5745 28.2378 15.9986C28.2378 17.2689 27.9965 18.4828 27.5572 19.5972C27.4734 19.8099 27.2192 19.892 27.021 19.7777L24.7295 18.4554C24.5657 18.3608 24.4959 18.1618 24.5541 17.9819C24.7559 17.357 24.8649 16.6905 24.8649 15.9986C24.8649 12.4364 21.9758 9.54871 18.4119 9.54871H18.4115H16.4485V9.54856H9.29492C7.79946 9.54856 7.66198 8.299 8.30314 7.89468Z" fill="#157CD5"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M23.9346 24.1053L17.4654 28.923C17.2111 29.1123 16.8496 28.931 16.8496 28.614V25.8225H13.8259C8.39921 25.8225 4.00001 21.4255 4.00001 16.0014C4.00001 14.7311 4.24129 13.5172 4.68056 12.4028C4.76443 12.1901 5.01864 12.1079 5.21678 12.2223L7.50827 13.5446C7.6721 13.6392 7.74185 13.8382 7.68374 14.0181C7.48193 14.643 7.37292 15.3095 7.37292 16.0014C7.37292 19.5636 10.262 22.4513 13.8259 22.4513H13.8263H15.7893V22.4514H22.9429C24.4383 22.4514 24.5758 23.701 23.9346 24.1053Z" fill="#DF3D22"></path></g></g></g></g><defs><rect width="32" height="32" rx="6" fill="white"></rect><rect width="24.2377" height="25.9999" fill="white" transform="translate(4 3)"></rect><rect width="24.2377" height="25.9999" fill="white" transform="translate(4 3)"></rect><rect width="24.2377" height="25.9999" fill="white" transform="translate(4 3)"></rect></defs></svg></re-icon-reverso></button><div _ngcontent-gmh-c33="" class="quick-control-panel__menu-items"><button _ngcontent-gmh-c33="" retooltip="" class="quick-control-panel__item quick-control-panel__item_settings"><re-icon-settings><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="filled"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.9998 12C13.774 12 11.9302 13.7694 11.9302 16C11.9302 18.2306 13.774 20 15.9998 20C18.2256 20 20.0693 18.2306 20.0693 16C20.0693 13.7694 18.2256 12 15.9998 12ZM13.9302 16C13.9302 14.9169 14.8351 14 15.9998 14C17.1645 14 18.0693 14.9169 18.0693 16C18.0693 17.0831 17.1645 18 15.9998 18C14.8351 18 13.9302 17.0831 13.9302 16Z" fill="#607D8B"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M13.9535 6C13.4865 6 13.0816 6.32326 12.9783 6.77871L12.5291 8.75825C12.1159 8.94853 11.7195 9.17256 11.3443 9.42807L9.34239 8.81221C8.9003 8.6762 8.42263 8.86113 8.18737 9.25937L6.14101 12.7234C5.89863 13.1336 5.97943 13.658 6.33407 13.9762L7.86394 15.3492C7.82801 15.783 7.82801 16.2188 7.86392 16.6526L6.33428 18.0246C5.97947 18.3428 5.89858 18.8673 6.14101 19.2776L8.18737 22.7416C8.42263 23.1399 8.9003 23.3248 9.34239 23.1888L11.3444 22.5729C11.7194 22.8281 12.1154 23.0518 12.5283 23.2419L12.9784 25.2217C13.0819 25.6769 13.4866 26 13.9535 26H18.0462C18.5131 26 18.9178 25.6769 19.0213 25.2217L19.4715 23.2415C19.8845 23.051 20.2807 22.8267 20.6558 22.571L22.6573 23.1868C23.0994 23.3228 23.5771 23.1379 23.8123 22.7396L25.8587 19.2756C26.1011 18.8653 26.0202 18.3408 25.6654 18.0226L24.1358 16.6506C24.1717 16.2169 24.1717 15.7811 24.1358 15.3474L25.6654 13.9754C26.0202 13.6572 26.1011 13.1327 25.8587 12.7224L23.8123 9.25837C23.5771 8.86013 23.0994 8.6752 22.6573 8.81121L20.6552 9.42712C20.2803 9.17193 19.8842 8.94817 19.4714 8.7581L19.0213 6.77833C18.9178 6.32306 18.5131 6 18.0462 6H13.9535ZM14.3659 9.70129L14.752 8H17.248L17.6349 9.70167C17.7089 10.0275 17.9409 10.2948 18.253 10.4141C18.8315 10.6352 19.3717 10.9401 19.8556 11.3181C20.1131 11.5193 20.4528 11.5819 20.7652 11.4858L22.4915 10.9547L23.7198 13.0339L22.4146 14.2046C22.1631 14.4301 22.0425 14.7674 22.094 15.1013C22.1857 15.6964 22.1857 16.3016 22.094 16.8967C22.0425 17.2306 22.1631 17.5679 22.4146 17.7934L23.7198 18.9641L22.4915 21.0433L20.7652 20.5122C20.4525 20.416 20.1125 20.4789 19.8548 20.6805C19.3711 21.0591 18.8309 21.3646 18.2523 21.5861C17.9405 21.7056 17.7089 21.9727 17.6349 22.2983L17.248 24H14.7517L14.3648 22.2983C14.2908 21.9725 14.0588 21.7052 13.7467 21.5859C13.1682 21.3648 12.628 21.0599 12.1441 20.6819C11.8866 20.4807 11.5469 20.4181 11.2345 20.5142L9.50817 21.0453L8.27989 18.9661L9.58509 17.7954C9.83655 17.5699 9.95715 17.2326 9.90574 16.8988C9.81408 16.3036 9.81408 15.6984 9.90574 15.1032C9.95713 14.7695 9.83662 14.4323 9.58531 14.2068L8.27977 13.0351L9.50817 10.9557L11.2345 11.4868C11.547 11.5829 11.8867 11.5202 12.1443 11.3189C12.6284 10.9406 13.1689 10.6354 13.7478 10.4141C14.06 10.2947 14.292 10.0273 14.3659 9.70129Z" fill="#607D8B"></path></svg></re-icon-settings><!----></button><button _ngcontent-gmh-c33="" retooltip="" class="quick-control-panel__item quick-control-panel__item_user"><re-icon-user-menu><svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="filled"><g clip-path="url(#clip0_7383_11644)"><path d="M20.3 15.9999C20.3 15.3687 20.8117 14.8571 21.4429 14.8571H26.8572C27.4883 14.8571 28 15.3687 28 15.9999C28 16.6311 27.4883 17.1428 26.8572 17.1428H21.4429C20.8117 17.1428 20.3 16.6311 20.3 15.9999ZM21.4 20.5714C21.4 19.9402 21.9117 19.4285 22.5429 19.4285H26.8572C27.4883 19.4285 28 19.9402 28 20.5714C28 21.2025 27.4883 21.7142 26.8572 21.7142H22.5429C21.9117 21.7142 21.4 21.2025 21.4 20.5714ZM19.2 11.4285C19.2 10.7973 19.7117 10.2856 20.3429 10.2856H26.8572C27.4883 10.2856 28 10.7973 28 11.4285C28 12.0597 27.4883 12.5714 26.8572 12.5714H20.3429C19.7117 12.5714 19.2 12.0597 19.2 11.4285Z" fill="#607D8B"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M14 12C14 13.1046 13.1046 14 12 14C10.8954 14 10 13.1046 10 12C10 10.8954 10.8954 10 12 10C13.1046 10 14 10.8954 14 12ZM16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12ZM6.00131 22C6.0494 20.335 7.41425 19 9.09091 19H14.9091C16.5857 19 17.9506 20.335 17.9987 22H6.00131ZM4 22.0909C4 19.2793 6.27928 17 9.09091 17H14.9091C17.7207 17 20 19.2793 20 22.0909C20 23.1453 19.1453 24 18.0909 24H5.90909C4.85473 24 4 23.1453 4 22.0909Z" fill="#607D8B"></path></g><defs><clippath id="clip0_7383_11644"><rect width="24" height="24" fill="white" transform="translate(4 4)"></rect></clippath></defs></svg></re-icon-user-menu><!----></button><button _ngcontent-gmh-c33="" retooltip="" class="quick-control-panel__item quick-control-panel__item_reading-list"><re-icon-reading-list><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" class="filled"><path fill-rule="evenodd" clip-rule="evenodd" d="M11 8C10.7348 8 10.4804 8.10536 10.2929 8.29289C10.1054 8.48043 10 8.73478 10 9V23.2768L15.5039 20.1318C15.8113 19.9561 16.1887 19.9561 16.4961 20.1318L22 23.2768V9C22 8.73478 21.8946 8.48043 21.7071 8.29289C21.5196 8.10536 21.2652 8 21 8H11ZM8.87868 6.87868C9.44129 6.31607 10.2044 6 11 6H21C21.7956 6 22.5587 6.31607 23.1213 6.87868C23.6839 7.44129 24 8.20435 24 9V25C24 25.3565 23.8102 25.686 23.5019 25.8649C23.1936 26.0438 22.8134 26.0451 22.5039 25.8682L16 22.1518L9.49614 25.8682C9.18664 26.0451 8.80639 26.0438 8.49807 25.8649C8.18976 25.686 8 25.3565 8 25V9C8 8.20435 8.31607 7.44129 8.87868 6.87868ZM16 10C16.5523 10 17 10.4477 17 11V13H19C19.5523 13 20 13.4477 20 14C20 14.5523 19.5523 15 19 15H17V17C17 17.5523 16.5523 18 16 18C15.4477 18 15 17.5523 15 17V15H13C12.4477 15 12 14.5523 12 14C12 13.4477 12.4477 13 13 13H15V11C15 10.4477 15.4477 10 16 10Z" fill="#607D8B"></path></svg></re-icon-reading-list><!----></button><button _ngcontent-gmh-c33="" retooltip="" class="quick-control-panel__item quick-control-panel__item_one-click"><re-icon-one-click><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none" class="stroked"><g clip-path="url(#clip0_5575_37)"><path d="M6 16H9.33333M16 6V9.33333M11.3333 11.3333L8.88889 8.88889M20.6667 11.3333L23.1111 8.88889M11.3333 20.6667L8.88889 23.1111M16 16L26 19.3333L21.5556 21.5556L19.3333 26L16 16Z" stroke="#607D8B" stroke-width="2.22222" stroke-linecap="round" stroke-linejoin="round"></path></g><defs><clippath id="clip0_5575_37"><rect width="24" height="24" fill="white" transform="translate(4 4)"></rect></clippath></defs></svg></re-icon-one-click><!----></button><!----></div></div></div></re-sticky-app><!----><style>[_nghost-gmh-c33]{--text-blue-blue-secondary: #0a6cc2;--text-base-base-tertiary: #607d8b;--color-new-blue-200: #d9ecfc;--bg-base-quaternary: #eaeef1;--color-black-0: #fff;--bg-base-tertiary: #f7f9f9;--text-base-base-primary: #222c31;--text-base-base-placeholder: #79929d;--line-gray-gray-secondary: #dee4e7;--light-web-feedback-error-secondary: #e45c45;--text-base-base-disabled: #92a6b0;--bg-base-define: #e8f3fc;--text-base-base-secondary: #3b4c55;--text-blue-blue-primary: #2a8bdf;--bg-base-define-blue-hover: #d9ecfc;--color-new-blue-100: #f6fafe;--color-new-blue-100-rgb: 246, 250, 254;--ref-Black-300: #cecece;--light-a-8: rgba(34, 44, 49, .1);--decorative-facebook: #1877f2;--premium-text-text-secondary: #9c7b1e;--color-yellow-premium-700: #ffca31;--rgba-shadow-1: rgba(0, 0, 0, .1);--rgba-shadow-2: rgba(34, 44, 49, .25);--rgba-text-1: rgba(255, 255, 255, .9);--decorative-reverso-blue: #053661;--text-blue-blue-quaternary: #bddef9;--rgba-shadow-3: rgba(0, 0, 0, .14);--rgba-shadow-4: rgba(0, 0, 0, .2);--rgba-shadow-5: rgba(0, 0, 0, .12);--action-secondary-secondary-hovered-2: #E8F3FC}[_nghost-gmh-c33]   .quick-control-panel[_ngcontent-gmh-c33]{cursor:pointer;z-index:1050;display:flex;padding:3px;box-sizing:border-box;border:1px solid var(--line-gray-gray-secondary);border-right:none;background:var(--color-black-0);box-shadow:0 4px 20px 0 var(--light-a-8);border-radius:8px 0 0 8px;width:40px}[_nghost-gmh-c33]   .quick-control-panel__container[_ngcontent-gmh-c33]{position:relative;display:flex;flex-direction:column-reverse;align-items:center;width:32px;height:32px}[_nghost-gmh-c33]   .quick-control-panel__main-button[_ngcontent-gmh-c33]{border:none;background-color:transparent;padding:0;cursor:pointer;display:flex;width:32px;height:32px}[_nghost-gmh-c33]   .quick-control-panel__main-button[_ngcontent-gmh-c33]     svg{width:32px;height:32px}[_nghost-gmh-c33]   .quick-control-panel__icon[_ngcontent-gmh-c33]{width:32px;height:32px;display:flex}[_nghost-gmh-c33]   .quick-control-panel__menu-items[_ngcontent-gmh-c33]{display:flex;flex-direction:column;position:absolute;opacity:0;transition:all .3s ease;pointer-events:none;background:var(--color-black-0);gap:8px;width:40px;padding:8px 3px 0;bottom:36px;box-sizing:border-box;border-radius:8px 0 0;border-top:1px solid var(--line-gray-gray-secondary);border-left:1px solid var(--line-gray-gray-secondary)}[_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]{border-radius:8px;background-color:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transform:translateY(10px);opacity:0;padding:0;transition:opacity .3s ease,transform .3s ease;width:32px;height:32px}[_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]   re-icon-user-menu[_ngcontent-gmh-c33], [_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]   re-icon-settings[_ngcontent-gmh-c33], [_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]   re-icon-one-click[_ngcontent-gmh-c33]{display:flex;width:32px;height:32px}[_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]   re-icon-user-menu[_ngcontent-gmh-c33]     svg, [_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]   re-icon-settings[_ngcontent-gmh-c33]     svg, [_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]   re-icon-one-click[_ngcontent-gmh-c33]     svg{width:32px;height:32px}[_nghost-gmh-c33]   .quick-control-panel__item_active[_ngcontent-gmh-c33]{background-color:var(--text-blue-blue-secondary)}[_nghost-gmh-c33]   .quick-control-panel__item_active[_ngcontent-gmh-c33]     svg.filled path{fill:var(--color-black-0)}[_nghost-gmh-c33]   .quick-control-panel__item_active[_ngcontent-gmh-c33]     svg.stroked path{stroke:var(--color-black-0)}[_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]:not(   .quick-control-panel__item_active)[_ngcontent-gmh-c33]:hover{background-color:var(--bg-base-tertiary)}[_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]:not(   .quick-control-panel__item_active)[_ngcontent-gmh-c33]:hover     svg.filled path{fill:var(--text-blue-blue-secondary)}[_nghost-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]:not(   .quick-control-panel__item_active)[_ngcontent-gmh-c33]:hover     svg.stroked path{stroke:var(--text-blue-blue-secondary)}[_nghost-gmh-c33]   .quick-control-panel_expanded[_ngcontent-gmh-c33]{border-radius:0 0 0 8px;border-top:1px solid transparent}[_nghost-gmh-c33]   .quick-control-panel_expanded[_ngcontent-gmh-c33]   .quick-control-panel__menu-items[_ngcontent-gmh-c33]{opacity:1;pointer-events:all}[_nghost-gmh-c33]   .quick-control-panel_expanded[_ngcontent-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]{transform:translateY(0);opacity:1}[_nghost-gmh-c33]   .quick-control-panel_expanded[_ngcontent-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]:nth-child(1){transition-delay:.1s}[_nghost-gmh-c33]   .quick-control-panel_expanded[_ngcontent-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]:nth-child(2){transition-delay:.15s}[_nghost-gmh-c33]   .quick-control-panel_expanded[_ngcontent-gmh-c33]   .quick-control-panel__item[_ngcontent-gmh-c33]:nth-child(3){transition-delay:.2s}</style></template></re-quick-control-panel></div><script src="chrome-extension://onhiacboedfinnofagfgoaanfedhmfab/dist/quick-control-panel/runtime.js" defer=""></script><script src="chrome-extension://onhiacboedfinnofagfgoaanfedhmfab/dist/quick-control-panel/main.js" defer=""></script></body></html>
